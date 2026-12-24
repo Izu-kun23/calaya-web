@@ -6,6 +6,7 @@ export const news = [
     title: 'Distinguished Visitors at Africa Energy Week',
     summary: 'Conversations with industry leaders around new energy-sector opportunities and collaboration.',
     image: { src: '/assets/heroes/africa-energy-week-1-4k.jpg', alt: 'Two industry leaders in conversation at the Calaya stand', position: '50% 38%' },
+    cardImage: { src: '/assets/heroes/africa-energy-week-2-4k.jpg' }, // the main photo is a pair and does not survive a portrait crop
     blocks: [
       { type: 'statement', text: 'It was a pleasure to welcome NNPC Chairman Ahmadu Musa Kida and Mr. Abiodun Afolabi of TotalEnergies to the Calaya stand at Africa Energy Week in Cape Town.' },
       {
@@ -53,7 +54,7 @@ export const news = [
     type: 'Technology',
     title: 'Sound Wave Inspection System',
     summary: 'A next-generation solution designed to accelerate tube inspections across materials and geometries.',
-    image: { src: '/assets/sound_wave_inspection/soundwave_1.png', alt: 'Operator using the handheld MachOne device' },
+    image: { src: '/assets/technologies/machone/field-operator.jpg', alt: 'Operator using the handheld MachOne device' },
     partner: 'sound-wave-inspection',
     blocks: [
       { type: 'statement', text: 'The Sound Wave Inspection System (SWIS) transforms the way tube inspections are done. With MachOne’s sound-based technology, each tube takes just three seconds.' },

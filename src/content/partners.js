@@ -97,7 +97,7 @@ export const partners = [
         type: 'gallery',
         title: 'On site and in the case',
         items: [
-          { src: '/assets/sound_wave_inspection/soundwave_1.png', title: 'Field inspection', text: 'An operator carrying out an inspection with the handheld device.' },
+          { src: '/assets/technologies/machone/field-operator.jpg', title: 'Field inspection', text: 'An operator carrying out an inspection with the handheld device.' },
           { src: `${tech}/machone/kit.jpg`, title: 'Device and accessories', text: 'The MachOne device and its accessories in their case.' },
           { src: `${tech}/machone/tube-map.jpg`, title: 'Tube mapping', text: 'Tubes mapped out in our proprietary software for analysis.' },
         ],
