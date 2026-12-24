@@ -36,7 +36,7 @@ cp env.example .env
 2. Edit `.env` file:
 ```env
 GMAIL_USER=your-email@gmail.com
-GMAIL_APP_PASSWORD=ynkvs iuav zrzy hfuo
+GMAIL_APP_PASSWORD=your_gmail_app_password_here
 PORT=3001
 ```
 
