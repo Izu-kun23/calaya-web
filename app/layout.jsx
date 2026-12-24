@@ -1,6 +1,5 @@
 import '@fontsource-variable/inter-tight/index.css'
 import './globals.css'
-import './theme.css'
 import Navbar from '../src/components/navigation/navbar'
 import Footer from '../src/components/footer/Footer'
 import TopArrow from './components/TopArrowWrapper'

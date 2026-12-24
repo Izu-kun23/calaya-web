@@ -90,16 +90,6 @@ export default function SmoothExperience() {
             });
         });
       });
-
-      // Pages that have not been marked up yet keep a simple fade.
-      gsap.utils.toArray('main > div:not(.home-page) section').forEach((section) => {
-        const targets = Array.from(section.querySelectorAll('h1, h2, h3, p, article')).slice(0, 6);
-        if (!targets.length) return;
-        gsap.from(targets, {
-          y: 22, opacity: 0, duration: 0.75, stagger: 0.06, ease: 'power3.out',
-          scrollTrigger: { trigger: section, start: 'top 84%', once: true },
-        });
-      });
     });
 
     ScrollTrigger.refresh();

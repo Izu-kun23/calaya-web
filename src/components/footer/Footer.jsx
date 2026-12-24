@@ -1,17 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Facebook, Instagram, Linkedin, Twitter } from 'lucide-react';
+import { socials } from '../../content/company';
 
 const links = [
   ['Our work', '/projects'], ['Services', '/services/inspection'], ['Products & partners', '/products'],
   ['About us', '/about'], ['Certifications', '/certifications'], ['Contact', '/contact'],
-];
-
-const socials = [
-  [Linkedin, 'https://www.linkedin.com/company/calaya-engineering-services-limited/', 'LinkedIn'],
-  [Twitter, 'https://x.com/calayaeng2005', 'X'],
-  [Instagram, 'https://www.instagram.com/calaya_ltd/', 'Instagram'],
-  [Facebook, 'https://www.facebook.com/Calayaengineeringservices', 'Facebook'],
 ];
 
 const link = 'inline-flex min-h-11 items-center text-[15px] text-white/70 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white';

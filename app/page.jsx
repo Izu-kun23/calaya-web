@@ -1,10 +1,16 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, ArrowUpRight, ClipboardCheck, Construction, Drill, Newspaper, PackageCheck, ScanSearch, ShieldCheck, Workflow, Wrench } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, ClipboardCheck, Construction, Drill, PackageCheck, ScanSearch, ShieldCheck, Workflow, Wrench } from 'lucide-react';
+import Clients from '../src/components/page/Clients';
+import NewsRow from '../src/components/page/NewsRow';
+import SectionHead from '../src/components/page/SectionHead';
+import { container, sectionTitle, statement } from '../src/components/page/styles';
 import ArrowLink, { ArrowLabel } from '../src/components/ui/ArrowLink';
+import IconTile from '../src/components/ui/IconTile';
 import PillButton from '../src/components/ui/PillButton';
 import RollingNumber from '../src/components/ui/RollingNumber';
 import SectionLabel from '../src/components/ui/SectionLabel';
+import { news } from '../src/content/news';
 
 const heroLogos = [
   { src: '/assets/clients/total_logo.png', alt: 'TotalEnergies', width: 1200, height: 874, className: 'h-11' },
@@ -17,13 +23,6 @@ const fieldPhotos = [
   { src: '/assets/heroes/offshore-energy-4k.jpg', alt: 'Offshore production facility at sea', className: 'lg:right-[4%] lg:top-[16%] lg:w-[17vw]', ratio: 'aspect-[4/5] lg:aspect-[4/3]' },
   { src: '/assets/wellhead_maintenance/01bdc545-9a3f-4a00-9cfc-f91685bd523f.JPG', alt: 'Wellhead maintenance work in progress', className: 'lg:bottom-[9%] lg:left-[9%] lg:w-[16vw]', ratio: 'aspect-[4/5] lg:aspect-[4/3]' },
   { src: '/calaya_image.png', alt: 'Calaya technician working on a pipe flange', className: 'lg:bottom-[7%] lg:right-[8%] lg:w-[14vw]', ratio: 'aspect-[4/5]' },
-];
-
-const clientLogos = [
-  ['/assets/clients/total_logo.png', 'TotalEnergies'], ['/assets/clients/chevron_logo.jpg', 'Chevron'],
-  ['/assets/clients/Shell_nigeria.png', 'Shell Nigeria'], ['/assets/clients/naoc_logo.jpg', 'NAOC'],
-  ['/assets/clients/nlng.png', 'NLNG'], ['/assets/clients/saipem.png', 'Saipem'],
-  ['/assets/clients/Dangote_Group_Logo.svg.png', 'Dangote'], ['/assets/clients/Tenaris_Logo.png', 'Tenaris'],
 ];
 
 const projects = [
@@ -48,37 +47,6 @@ const steps = [
   { title: 'Deliver', text: 'We execute in the field, verify the result and leave a clear technical record for the next decision.', tags: ['Field execution', 'Quality assurance', 'Reporting'], icon: ClipboardCheck, tint: 'bg-steel-tint' },
 ];
 
-const latestNews = [
-  {
-    type: 'Company news',
-    title: 'Distinguished Visitors at Africa Energy Week',
-    summary: 'Conversations with industry leaders around new energy-sector opportunities and collaboration.',
-    image: '/assets/heroes/africa-energy-week-1-4k.jpg',
-    href: '/news/africa-energy-week-2024',
-  },
-  {
-    type: 'Company news',
-    title: 'Welcoming Nigeria’s Petroleum Ministers',
-    summary: 'A forward-looking exchange on Nigeria’s energy future, local content and sector collaboration.',
-    image: '/assets/heroes/nigerian-ministers-2-4k.jpg',
-    href: '/news/nigerian-ministers-visit',
-  },
-  {
-    type: 'Technology',
-    title: 'Sound Wave Inspection System',
-    summary: 'A next-generation solution designed to accelerate tube inspections across materials and geometries.',
-    image: '/assets/heroes/sound-wave-system-4k.jpg',
-    href: '/news/sound-wave-inspection-system',
-  },
-  {
-    type: 'Project update',
-    title: 'Venus Pipeline Inspection',
-    summary: 'A closer look at pipeline inspection technology and its field application for integrity assurance.',
-    image: '/assets/heroes/inspection-4k.jpg',
-    href: '/news/venus-pipeline-inspection',
-  },
-];
-
 const figures = [
   { value: 20, suffix: '+', label: 'Years established' },
   { value: 9, suffix: '+', label: 'Countries reached' },
@@ -86,17 +54,9 @@ const figures = [
   { value: 2, label: 'ISO management systems' },
 ];
 
-const container = 'mx-auto w-full max-w-[1440px] px-5 md:px-10';
-const sectionTitle = 'text-[34px] leading-[1.12] md:text-[44px] lg:text-[56px] lg:leading-[1.07]';
-const statement = 'text-[28px] leading-[1.2] md:text-[36px] lg:text-[42px]';
-
-function IconTile({ icon: Icon, tint }) {
-  return <span aria-hidden="true" className={`grid size-14 shrink-0 place-items-center rounded-lg text-ink ${tint}`}><Icon className="size-6" strokeWidth={1.75} /></span>;
-}
-
 export default function HomePage() {
   return (
-    <div className="home-page bg-white text-ink">
+    <div className="bg-white text-ink">
       <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink text-white">
         <Image src="/assets/images/banner_images/banner_img.jpg" alt="Offshore rig in harbour at dusk" fill priority sizes="100vw" className="hero-photo -z-20 object-cover object-[45%_60%]" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,17,34,.82),rgba(8,17,34,.45)_55%,rgba(8,17,34,.25)),linear-gradient(0deg,rgba(8,17,34,.7),transparent_45%)]" />
@@ -146,21 +106,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="overflow-hidden pb-24 pt-4 md:pb-32">
-        <div className={`${container} text-center`}>
-          <SectionLabel>Our clients</SectionLabel>
-          <h2 data-lines className={`mx-auto mt-5 max-w-[900px] ${sectionTitle}`}>Chosen by teams responsible for critical assets.</h2>
-        </div>
-        <div className="mt-14 overflow-hidden">
-          <div className="marquee-track flex w-max items-center motion-reduce:flex-wrap">
-            {[...clientLogos, ...clientLogos].map(([src, alt], index) => (
-              <div key={`${alt}-${index}`} aria-hidden={index >= clientLogos.length || undefined} className={`relative mx-8 h-20 w-36 shrink-0 md:mx-12 md:w-40 ${index >= clientLogos.length ? 'motion-reduce:hidden' : ''}`}>
-                <Image src={src} alt={index < clientLogos.length ? alt : ''} fill sizes="160px" className="object-contain" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Clients />
 
       <section className="pb-24 md:pb-36">
         <div className={container}>
@@ -247,26 +193,10 @@ export default function HomePage() {
       </section>
 
       <section className="pb-24 md:pb-36">
-        <div className={`${container} grid gap-6 lg:grid-cols-3`}>
-          <div data-reveal className="rounded-lg bg-paper p-6 md:p-8 lg:sticky lg:top-28 lg:self-start">
-            <IconTile icon={Newspaper} tint="bg-steel-tint" />
-            <SectionLabel className="mt-14 bg-steel-tint text-ink">Latest from Calaya</SectionLabel>
-            <h2 className={`mt-5 ${statement}`}>Stay updated with our latest news</h2>
-            <p className="mt-4 text-base leading-relaxed text-ink/70">Discover our recent achievements, project updates, and industry insights.</p>
-          </div>
-          <div className="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:col-span-2">
-            {latestNews.map((item) => (
-              <Link key={item.href} href={item.href} data-reveal className="group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4">
-                <span className="relative block aspect-[7/5] overflow-hidden rounded-lg bg-paper">
-                  <Image src={item.image} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-1000 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]" />
-                  <span className="absolute right-4 top-4 bg-white px-3 text-[13px] font-medium uppercase leading-7">{item.type}</span>
-                </span>
-                <h3 className="mt-5 text-xl leading-snug lg:text-[22px]">{item.title}</h3>
-                <p className="mt-2 text-base leading-normal text-ink/70">{item.summary}</p>
-              </Link>
-            ))}
-          </div>
+        <div className={container}>
+          <SectionHead title="Latest from Calaya" text="Our recent achievements, project updates and industry insights." />
         </div>
+        <div className="mt-12 md:mt-14"><NewsRow articles={news} /></div>
       </section>
 
       <section aria-label="Calaya in figures" className="bg-steel py-20 text-white md:py-28">
