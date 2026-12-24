@@ -5,9 +5,9 @@
 /* Professional Font System - Calaya Engineering */
 :root {
   /* Font Families */
-  --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-data: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-heading: 'Inter Tight Variable', 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter Tight Variable', 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-data: 'Inter Tight Variable', 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Font Weights */
   --font-weight-light: 300;
@@ -49,13 +49,13 @@
 /* 2026 editorial minimalism system — docs/design.md */
 .editorial-page,
 .editorial-page :is(p, span, div, a, button) {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
 }
 
 .editorial-page :is(h1, h2, h3),
 .editorial-page .font-display,
 header .font-display {
-  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+  font-family: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
   font-weight: 400;
 }
 
@@ -68,7 +68,7 @@ header .font-display {
   border-radius: 999px;
   background: #d9272e;
   color: white;
-  font: 600 .75rem 'Inter', system-ui, sans-serif;
+  font: 600 .75rem 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
   transform: translateY(-180%);
   transition: transform .2s ease;
 }
@@ -87,11 +87,6 @@ header .font-display {
 @keyframes editorial-glow-b {
   0%, 100% { transform: translate3d(13%, 10%, 0) scale(1.16); opacity: 1; }
   50% { transform: translate3d(-15%, -11%, 0) scale(1); opacity: .65; }
-}
-
-@media (min-width: 1024px) {
-  body { padding: 10px; background: #0b0e12; }
-  .site-sheet { overflow: clip; border-radius: 2px; background: white; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1515,11 +1510,6 @@ main > div:not(.home-page) section:not(:first-child) h2 {
   }
 }
 
-/* Keep the framed desktop shell after legacy route styles are resolved. */
-@media (min-width: 1024px) {
-  body { background: #0b0e12; }
-}
-
 /* Interior routes: one editorial system for services, partners, projects,
    policies, news and company pages. Content and route behaviour stay intact. */
 .interior-page {
@@ -1532,22 +1522,22 @@ main > div:not(.home-page) section:not(:first-child) h2 {
   overflow: clip;
   background: var(--interior-paper) !important;
   color: var(--interior-ink);
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
 }
 
 .interior-loading {
   background: #f4f5f2 !important;
   color: #0b0e12;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
 }
 
 .interior-loading :is(h1, h2, h3) {
-  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+  font-family: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
   font-weight: 400;
 }
 
 .interior-page :is(h1, h2, h3, h4) {
-  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+  font-family: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
   font-weight: 400 !important;
   letter-spacing: -.035em !important;
 }
@@ -1865,53 +1855,4 @@ main > div.interior-page .gallery-hover-action[class~="bg-red-600"] * {
 main > div.interior-page section:not(:first-child) .gallery-hover-content,
 main > div.interior-page section:not(:first-child) .gallery-hover-content * {
   color: white !important;
-}
-
-.latest-news-stage {
-  position: relative;
-  display: flex;
-  gap: 1rem;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.latest-news-stage::-webkit-scrollbar {
-  display: none;
-}
-
-.latest-news-card {
-  position: relative;
-  flex: 0 0 min(82vw, 1120px);
-  height: 100%;
-  scroll-snap-align: center;
-  backface-visibility: hidden;
-  will-change: transform, filter;
-}
-
-.client-logo-mark {
-  filter: none;
-  mix-blend-mode: normal;
-  opacity: 1;
-}
-
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .latest-news-stage {
-    display: block;
-    overflow: hidden;
-  }
-
-  .latest-news-card {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: min(72vw, 1120px);
-    height: 100%;
-    flex: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .latest-news-card { will-change: auto; }
 }
