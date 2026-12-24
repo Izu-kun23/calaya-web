@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import ContactForm from '../../src/components/page/ContactForm';
+import { Emails, OfficeCards, Phones } from '../../src/components/page/Offices';
 import PageHero from '../../src/components/page/PageHero';
 import SectionHead from '../../src/components/page/SectionHead';
 import { container, section } from '../../src/components/page/styles';
@@ -11,16 +11,6 @@ export const metadata = {
 };
 
 const map = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3975.2!2d7.032328756053624!3d4.802818303115847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNMKwNDgnMTAuMSJOIDfCsDAxJzU2LjQiRQ!5e0!3m2!1sen!2sng!4v1640995200000!5m2!1sen!2sng';
-const link = '[overflow-wrap:anywhere] underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2';
-const tel = (number) => `tel:${number.replace(/[^\d+]/g, '')}`;
-
-function Phones({ numbers }) {
-  return numbers.map((number) => <a key={number} href={tel(number)} className={`${link} block w-fit py-1`}>{number}</a>);
-}
-function Emails({ addresses }) {
-  return addresses.map((address) => <a key={address} href={`mailto:${address}`} className={`${link} block w-fit max-w-full py-1`}>{address}</a>);
-}
-
 export default function ContactPage() {
   const [headquarters] = offices;
   return (
@@ -52,21 +42,7 @@ export default function ContactPage() {
       <section className={section}>
         <div className={container}>
           <SectionHead title="Our offices" text="Local expertise and global standards, with consistent quality and service delivery wherever you are." />
-          <ul className="mt-12 grid gap-4 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
-            {offices.map((office) => (
-              <li key={office.country} data-reveal className="flex min-w-0 flex-col rounded-lg bg-paper p-6 lg:p-8">
-                <div className="flex items-start justify-between gap-4">
-                  <div><h3 className="text-2xl leading-tight">{office.country}</h3><p className="mt-1 text-[15px] text-ink/70">{office.role}</p></div>
-                  <span className="relative block h-7 w-11 shrink-0 overflow-hidden rounded-sm"><Image src={office.flag} alt="" fill sizes="44px" className="object-cover" /></span>
-                </div>
-                <address className="mt-10 flex flex-1 flex-col text-base not-italic leading-relaxed text-ink/80">
-                  <p>{office.address}</p>
-                  <div className="mt-6 border-t border-ink/15 pt-4"><Phones numbers={office.phones} />{office.fax && <p className="py-1">Fax: {office.fax}</p>}</div>
-                  <div className="mt-2 text-[15px]"><Emails addresses={office.emails} /></div>
-                </address>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-12 md:mt-14"><OfficeCards /></div>
         </div>
       </section>
 

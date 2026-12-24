@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import Clients, { allClients } from '../../src/components/page/Clients';
 import ContactBand from '../../src/components/page/ContactBand';
+import { FlagStrip, OfficeCards } from '../../src/components/page/Offices';
 import PageHero from '../../src/components/page/PageHero';
 import Picture from '../../src/components/page/Picture';
 import SectionHead from '../../src/components/page/SectionHead';
@@ -11,13 +11,6 @@ export const metadata = {
   title: 'About us | Calaya Engineering',
   description: 'Calaya Engineering Services Limited has delivered oil and gas services since 2005, from Nigeria to Africa, Europe and Asia.',
 };
-
-const flags = '/assets/flags/';
-const presence = [
-  ['Nigeria', 'Flag_of_Nigeria.png'], ['Equatorial Guinea', 'first_flag_of_equatorial_guinea.png'], ['Congo', 'Flag_of_the_Republic_of_the_Congo.svg.png'],
-  ['Ghana', 'Flag_of_Ghana.svg.png'], ['Angola', 'Flag-Angola (1).png'], ['Mozambique', 'Flag_of_Mozambique.svg.png'],
-  ['Malaysia', 'Flag_of_Malaysia.svg.png'], ['Spain', 'Flag_of_Spain.svg.png'], ['United Kingdom', 'Flag_of_the_United_Kingdom_(1-2).svg.webp'],
-];
 
 const strengths = [
   ['20,000+', 'Projects completed', 'Successfully delivered across Africa with excellence and precision.'],
@@ -60,15 +53,10 @@ export default function AboutPage() {
 
       <section className={section}>
         <div className={container}>
-          <SectionHead title="Local teams, nine countries" text="Local expertise and global standards on every project, for consistent quality wherever the asset is." />
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-3">
-            {presence.map(([country, flag]) => (
-              <li key={country} data-reveal className="flex items-center gap-5 rounded-lg bg-paper p-6 text-xl font-medium tracking-[-.01em]">
-                <span className="relative block h-9 w-14 shrink-0 overflow-hidden rounded-sm"><Image src={flags + flag} alt="" fill sizes="56px" className="object-cover" /></span>{country}
-              </li>
-            ))}
-          </ul>
+          <SectionHead title="Local teams, serving globally" text="Local expertise and global standards on every project, for consistent quality wherever the asset is." />
         </div>
+        <div className="mt-12 md:mt-14"><FlagStrip /></div>
+        <div className={`${container} mt-6`}><OfficeCards /></div>
       </section>
 
       <Clients clients={allClients} title="Trusted across the oil and gas industry." />
