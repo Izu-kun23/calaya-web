@@ -15,6 +15,13 @@ import { rsClareCases } from './caseStudies';
  */
 const tech = '/assets/technologies';
 
+// The two sets Calaya presents: its own product line, and the technologies shown at Africa Energy Week.
+// A technology can be in both. Order follows the source documents.
+export const collections = [
+  { title: 'Calaya products', text: 'The product line Calaya brings to site, from robotic pipe inspection to hull cleaning.', slugs: ['arix', 'rs-clare', 'sound-wave-inspection', 'evergreen-energy', 'team', 'oss-environ', 'tck-w', 'c-cube', 'field-joint-robot', 'hullwiper'] },
+  { title: 'Technologies at Africa Energy Week', text: 'The eight technologies Calaya presents at Africa Energy Week.', slugs: ['rs-clare', 'sound-wave-inspection', 'cokebusters', 'ts-nano', 'thru-tubing', 'integrity-insitu', 'sonomatic', 'team'] },
+];
+
 export const workTypes = ['Inspection', 'Well services', 'Valves & leak control', 'Corrosion & coatings', 'Equipment & measurement', 'Safety & environment'];
 
 export const partners = [
@@ -78,7 +85,7 @@ export const partners = [
         title: 'Full system inspections with minimal downtime',
         text: [
           'MachOne is an advanced tube inspection system that accurately assesses the condition of heat exchangers, boilers, condensers, chillers, coolers and other critical process equipment.',
-          'It is a fast, non-invasive inner diameter inspection that uses sound to find leaks, blockages and wall loss, improving operational safety and reliability.',
+          'It is a fast, non-invasive inner diameter inspection that uses sound to find leaks, blockages from 2% of the tube’s inner cross-section, and wall loss, improving operational safety and reliability.',
         ],
         image: { src: `${tech}/machone/tube-scan.jpg`, alt: 'MachOne scanning a tube sheet' },
       },
@@ -204,10 +211,10 @@ export const partners = [
         title: 'The product range',
         text: 'Fixed and portable systems for a single rope, six ropes or a full conveyor belt.',
         items: [
-          { title: 'Portable wire rope flaw detector', text: 'A handheld system for checks in the field.', image: { src: `${tech}/tck-w/portable-1.jpg`, alt: 'Technicians using a portable wire rope detector' } },
-          { title: 'Single and double rope monitoring', text: 'A fixed intelligent monitoring system for one or two ropes.', image: { src: `${tech}/tck-w/rope-1.jpg`, alt: 'Fixed rope monitor beside a winch' } },
-          { title: 'Six rope monitoring', text: 'Intelligent monitoring across six ropes at once.', image: { src: `${tech}/tck-w/six-1.jpg`, alt: 'Six rope monitoring system' } },
-          { title: 'Conveyor belt monitoring', text: 'Intelligent monitoring systems for conveyor belts.', image: { src: `${tech}/tck-w/belt-2.jpg`, alt: 'Conveyor belt monitoring frame' } },
+          { title: 'Portable wire rope flaw detector', text: 'Portable detectors for checks in the field.', image: { src: `${tech}/tck-w/portable-1.jpg`, alt: 'Technicians using a portable wire rope detector' } },
+          { title: 'Single and double rope monitoring', text: 'Intelligent monitoring expert systems for single ropes, double ropes and underground manned equipment.', image: { src: `${tech}/tck-w/rope-1.jpg`, alt: 'Fixed rope monitor beside a winch' } },
+          { title: 'Six rope monitoring', text: 'An intelligent monitoring expert system built for six ropes.', image: { src: `${tech}/tck-w/six-1.jpg`, alt: 'Six rope monitoring system' } },
+          { title: 'Conveyor belt monitoring', text: 'Lateral fault and longitudinal tear monitoring for conveyor belts.', image: { src: `${tech}/tck-w/belt-2.jpg`, alt: 'Conveyor belt monitoring frame' } },
         ],
       },
       {
@@ -302,7 +309,7 @@ export const partners = [
         type: 'split',
         title: 'Lubrication and sealing for valves in harsh conditions',
         text: [
-          'RS Clare manufactures advanced lubricants and sealants for oil and gas valves. The 601 grease and 701 sealant are used for Christmas tree regreasing and leak sealing, protecting components, reducing wear and cutting downtime across drilling, production and well intervention.',
+          'RS Clare manufactures advanced lubricants and sealants for oil and gas valves. The 601 grease and 701 sealant are used for Christmas tree regreasing and leak sealing, protecting components, reducing wear and corrosion, restoring valve performance and cutting downtime across drilling, production and well intervention.',
           'They are proven to increase regreasing intervals and reduce the number and frequency of valve repairs, which lowers operating cost and means fewer production shutdowns.',
         ],
         image: { src: `${tech}/rs-clare/pump-setup.jpg`, alt: 'RS Clare heavy duty pump system with 601 and 701 drums' },
@@ -331,6 +338,7 @@ export const partners = [
           { video: 'Rj8FRNJKV7s', src: '/assets/casestudy/rsclare_gallery/gallery5.png', title: 'Advanced oilfield lubrication', text: 'Watch the RS Clare demonstration video.' },
           { src: `${tech}/rs-clare/leak-sealing.jpg`, title: 'Leak sealing', text: 'Sealing a leaking Christmas tree valve.' },
           { src: `${tech}/rs-clare/greasing.jpg`, title: 'Valve greasing', text: 'Greasing a Christmas tree valve.' },
+          { src: `${tech}/rs-clare/forcados.jpg`, title: 'SPDC, Forcados', text: 'Greasing the upper master valve.' },
           { src: '/assets/casestudy/rsclare_gallery/gallery2.png', title: 'Equipment in action', text: 'Greasing a station valve.' },
           { src: '/assets/casestudy/rsclare_gallery/gallery1.png', title: 'Field operations', text: 'RS Clare equipment connected to a pipeline valve.' },
         ],
@@ -361,10 +369,10 @@ export const partners = [
         type: 'cards',
         title: 'Services',
         items: [
-          { title: 'On-stream leak repair', text: 'Live leaks, wall loss and defects sealed with clamps and enclosures while the system stays online.', image: { src: `${tech}/team/on-stream-repair.jpg`, alt: 'Crew working on a vessel repair' } },
-          { title: 'Hot tap and line intervention', text: 'Taps installed, flow isolated and line stops performed on live systems.', image: { src: `${tech}/team/hot-tap.jpg`, alt: 'Technician with a hot tap machine' } },
-          { title: 'Valve insertion', text: 'Isolation valves installed on live lines with no draining, cutting or shutdown.', image: { src: `${tech}/team/valve-insertion.jpg`, alt: 'Inserted valve on a buried pipeline' } },
-          { title: 'Engineered composite repair', text: 'Damaged piping reinforced with composite wraps built to ASME and ISO standards, with no hot work.', image: { src: `${tech}/team/composite-repair.jpg`, alt: 'Composite wrap on a pipeline' } },
+          { title: 'On-stream leak repair', text: 'Live leaks, wall loss and defects sealed without taking the system offline, using clamps and enclosures.', image: { src: `${tech}/team/on-stream-repair.jpg`, alt: 'Crew working on a vessel repair' } },
+          { title: 'Hot tap and line intervention', text: 'Taps installed, flow isolated and line stops performed while systems stay live, with SmartStop®, freeze plugs and engineered fittings.', image: { src: `${tech}/team/hot-tap.jpg`, alt: 'Technician with a hot tap machine' } },
+          { title: 'Valve insertion', text: 'InsertValve™ isolation valves installed live, with no draining, cutting or shutdown.', image: { src: `${tech}/team/valve-insertion.jpg`, alt: 'Inserted valve on a buried pipeline' } },
+          { title: 'Engineered composite repair', text: 'Damaged piping reinforced with composite wraps built to ASME and ISO standards, with no hot work and no shutdown.', image: { src: `${tech}/team/composite-repair.jpg`, alt: 'Composite wrap on a pipeline' } },
           { title: 'Field machining', text: 'Components cut, milled and faced at the job site, with no disassembly.', image: { src: `${tech}/team/field-machining.jpg`, alt: 'Field machining equipment on a large flange' } },
           { title: 'Custom manufacturing', text: 'Clamps, enclosures and parts fabricated for critical applications.', image: { src: `${tech}/team/clamps.jpg`, alt: 'Blue TEAM pipe clamp' } },
         ],
@@ -373,17 +381,37 @@ export const partners = [
         type: 'split',
         reverse: true,
         title: 'Trevitest: safety valves tested online',
-        text: ['The Trevitest equipment confirms the set pressure of a safety valve while it stays in service. Load, line pressure, spindle position and acoustic vibration are measured together.'],
+        text: ['The Trevitest equipment confirms the set pressure of a safety valve while it stays in service. '],
         points: ['Tests valves online', 'Prevents downtime', 'Produces real-time results', 'Does not affect valve operation', 'Confirms set pressure online'],
         image: { src: `${tech}/team/trevitest.jpg`, alt: 'Trevitest online calibration equipment' },
       },
       {
         type: 'cards',
+        title: 'What Trevitest measures',
+        items: [
+          { title: 'Load', text: 'The load applied to the valve.' },
+          { title: 'Acoustic vibration', text: 'Vibration, not audible noise, is measured with an acoustic emission sensor.' },
+          { title: 'Spindle position', text: 'The position of the valve spindle is measured with a position transducer.' },
+          { title: 'Line pressure', text: 'Pressure in the line is measured with a pressure transducer.' },
+        ],
+      },
+      { type: 'list', title: 'Which valves can be tested', items: ['Standard relief valves with a screwed or bolted cap and a threaded spindle', 'Standard relief valves with a lift assist lever within the cap', 'Valve styles with a smooth, unthreaded spindle, if a through hole is present', 'Valves with a recessed spindle need a TEAM review first'] },
+      {
+        type: 'cards',
         title: 'Emissions and leak detection',
         items: [
-          { title: 'Leak detection and repair', text: 'Leaks tracked and repairs managed within an emissions compliance program.', image: { src: `${tech}/team/ldar.jpg`, alt: 'Technician checking for leaks with a handheld device' } },
-          { title: 'Optical gas imaging', text: 'Infrared imaging that makes methane, VOCs and hydrocarbons visible.', image: { src: `${tech}/team/ogi.jpg`, alt: 'Technician using an optical gas imaging camera' } },
+          { title: 'Leak detection and repair', text: 'Leaks tracked, repairs managed and EPA standards met in one integrated emissions compliance program.', image: { src: `${tech}/team/ldar.jpg`, alt: 'Technician checking for leaks with a handheld device' } },
+          { title: 'Optical gas imaging', text: 'FLIR and QOGI technology scans for methane, VOCs and hydrocarbons, then quantifies emissions with GPS-tagged results.', image: { src: `${tech}/team/ogi.jpg`, alt: 'Technician using an optical gas imaging camera' } },
           { title: 'Methane emissions reduction', text: 'Leaks detected, verified and repaired in one visit.', image: { src: `${tech}/team/methane.jpg`, alt: 'Technicians on a lift above storage tanks' } },
+        ],
+      },
+      {
+        type: 'gallery',
+        title: 'Inspection and testing',
+        items: [
+          { src: `${tech}/team/inspection-crew.jpg`, title: 'Inspection', text: 'TEAM personnel carrying out an inspection.' },
+          { src: `${tech}/team/testing.jpg`, title: 'Testing on site', text: 'Inspection and testing services.' },
+          { src: `${tech}/team/trevitest-case.jpg`, title: 'Trevitest', text: 'The portable Trevitest unit.', fit: 'contain' },
         ],
       },
       { type: 'list', tone: 'steel', title: 'Advantages of inspection and testing', items: ['Validates the integrity of assets', 'Detects deficiencies prior to failure', 'Ensures quality, safety and productivity in critical components, equipment and structures', 'Minimizes both scheduled and unscheduled downtime'] },
@@ -510,7 +538,7 @@ export const partners = [
           { title: 'ERS', text: 'Shuts off leaks in casing, packers, perforations and control lines, and rectifies sustained annular pressure. Holds pressures of up to 10,000 psi.', thumb: `${tech}/evergreen/ers.jpg` },
           { title: 'PGS', text: 'Beneficial in water shut-off, packer leak shut-off and water mitigation.', thumb: `${tech}/evergreen/pgs.jpg` },
           { title: 'VBOND', text: 'Beneficial in wellhead leak shut-off and control line shut-off.', thumb: `${tech}/evergreen/vbond.jpg` },
-          { title: 'EG-PAS', text: 'Best in wellhead leak repair, particularly control line, void, neck seal and valve shut-off. Also useful in downhole leak repair.', thumb: `${tech}/evergreen/pas.jpg` },
+          { title: 'EG-PAS', text: 'Best in wellhead leak repair, particularly CL, void, MTM, neck seal, valve and control line shut-off. Also useful in downhole leak repair, particularly collar, SS and GLV.', thumb: `${tech}/evergreen/pas.jpg` },
         ],
       },
       {
@@ -518,11 +546,23 @@ export const partners = [
         title: 'Downhole technologies',
         items: [
           { title: 'PFEO technology', text: 'Frac efficiency evaluation and optimization, useful for heavy casing deformation and fishing inspection.' },
-          { title: 'Reservoir study with tracers', text: 'Short and long term frac profiling, water finding and plugging, interwell connectivity and residual oil channeling.' },
+          { title: 'Reservoir study with tracers', text: 'Short and long term frac profiling, find and plug for water, interwell connectivity in water and gas injection wells, and partitioning tracers and MINT for residual oil.' },
           { title: 'D-Cut plasma cutting', text: 'Cuts the string completely in 5 to 15 minutes, using plasma.' },
           { title: 'DD fiber logging', text: 'Suits downhole deployment, and rigless and non-intervention DAS and DTS.' },
           { title: 'Perforating guns and charges', text: 'Trusted for downhole e-line activities.' },
           { title: 'Offshore P&A and decommissioning', text: 'Coiled tubing units, hydraulic workover units, lift boats and pipe cutting.' },
+        ],
+      },
+      {
+        type: 'cards',
+        title: 'Intervention, logging and offshore units',
+        items: [
+          { title: 'RBP setting and retrieving tool', text: 'YJH tool for intervention work.', image: { src: `${tech}/evergreen/rbp-tool.jpg`, alt: 'YJH RBP setting and retrieving tool', fit: 'contain' } },
+          { title: 'Cement retainer', text: 'YJH cement retainer.', image: { src: `${tech}/evergreen/cement-retainer.jpg`, alt: 'YJH cement retainer', fit: 'contain' } },
+          { title: 'PL tools', text: 'Logging tools for downhole use.', image: { src: `${tech}/evergreen/pl-tools.jpg`, alt: 'Set of PL logging tools with a surface unit', fit: 'contain' } },
+          { title: 'ELSL logging unit', text: 'Truck-mounted logging units.', image: { src: `${tech}/evergreen/logging-unit.jpg`, alt: 'Truck-mounted ELSL logging unit' } },
+          { title: 'Coiled tubing unit', text: 'For offshore P&A and decommissioning.', image: { src: `${tech}/evergreen/coiled-tubing.jpg`, alt: 'Blue coiled tubing unit' } },
+          { title: 'Lift boat', text: 'For offshore P&A and decommissioning.', image: { src: `${tech}/evergreen/lift-boat.jpg`, alt: 'Lift boat beside an offshore platform' } },
         ],
       },
       { type: 'list', tone: 'steel', title: 'Key benefits', items: ['End-to-end service delivery', 'Proprietary solutions', 'Maintenance and intervention without full workovers', 'Reduced downtime and lower operational costs', 'Optimized recovery methods', 'Safe, compliant well closure'] },
@@ -567,8 +607,8 @@ export const partners = [
       {
         type: 'split',
         reverse: true,
-        title: 'Supplied in two parts',
-        text: ['The nano sealant is supplied as part A and part B.'],
+        title: 'Where each product works',
+        text: ['TSN-20 penetrates from the top of the well, TSN-23 modifies the cement, and TSN-25 works as a standalone sealant.', 'The nano sealant is supplied as part A and part B.'],
         image: { src: `${tech}/ts-nano/products.jpg`, alt: 'Diagram of TSN-20, TSN-23 and TSN-25 in the well', fit: 'contain' },
       },
     ],
@@ -588,7 +628,7 @@ export const partners = [
       {
         type: 'split',
         title: 'Specialized tools for work through the tubing',
-        text: ['Thru Tubing tools are specialized downhole intervention tools. They are designed to support safe and efficient drilling, completion, cleanout, fishing, recovery and production enhancement operations.'],
+        text: ['Thru Tubing Tools (TTS) are specialized downhole intervention tools. They are designed to support safe and efficient drilling, completion, cleanout, fishing, recovery and production enhancement operations.'],
         image: { src: '/assets/well_services/Well_completion1.jpeg', alt: 'Calaya crew working on a wellhead at night' },
       },
       {
@@ -628,6 +668,7 @@ export const partners = [
           { title: 'Intelligent packer', src: `${tech}/integrity-insitu/packer.jpg`, width: 1055, height: 164 },
           { title: 'Shear head', src: `${tech}/integrity-insitu/shear-head.jpg`, width: 1224, height: 154 },
           { title: 'Hydraulic power unit', src: `${tech}/integrity-insitu/hydraulic.jpg`, width: 1053, height: 75 },
+          { title: 'Flex joint', src: `${tech}/integrity-insitu/flex-joint.jpg`, width: 146, height: 20, small: true },
           { title: 'Communication and gamma sonde', src: `${tech}/integrity-insitu/gamma.jpg`, width: 583, height: 23 },
         ],
       },
@@ -860,7 +901,8 @@ export const partners = [
   },
   {
     slug: 'field-joint-robot',
-    name: 'Internal field joint coating robot',
+    name: 'Pipeline internal field joint coating robot',
+    shortName: 'Field joint coating robot',
     type: 'Corrosion & coatings',
     isNew: true,
     summary: 'A robot that blasts, coats and inspects field joints from inside the pipe.',
@@ -932,8 +974,8 @@ export const partners = [
           { title: 'Gas leak detection', text: 'Handheld camera for finding gas leaks.', image: { src: `${tech}/oss-environ/gas-camera.jpg`, alt: 'Handheld gas leak detection camera', fit: 'contain' } },
           { title: 'Drone inspection and monitoring', text: 'Airborne inspection of facilities.', image: { src: `${tech}/oss-environ/drone.jpg`, alt: 'Inspection drone', fit: 'contain' } },
           { title: 'Continuous emission monitoring', text: 'Fixed cameras that keep watch.', image: { src: `${tech}/oss-environ/continuous-monitoring.jpg`, alt: 'Fixed camera and thermal display', fit: 'contain' } },
-          { title: 'Smart leak detection', text: 'A rugged tablet that shows the leak on screen.', image: { src: `${tech}/oss-environ/smart-detection.jpg`, alt: 'Rugged leak detection tablet', fit: 'contain' } },
-          { title: 'Acoustic imaging camera', text: 'High-precision acoustic imaging.', image: { src: `${tech}/oss-environ/acoustic-camera.jpg`, alt: 'Handheld acoustic imaging camera', fit: 'contain' } },
+          { title: 'Smart leak detection', text: 'Smart leak detection equipment with an on-screen view.', image: { src: `${tech}/oss-environ/smart-detection.jpg`, alt: 'Rugged leak detection tablet', fit: 'contain' } },
+          { title: 'Acoustic imaging camera', text: 'High-precision acoustic imaging camera.', image: { src: `${tech}/oss-environ/acoustic-camera.jpg`, alt: 'Handheld acoustic imaging camera', fit: 'contain' } },
         ],
       },
       { type: 'list', tone: 'steel', title: 'Advantages', items: ['An advanced air quality monitoring system', 'Enhanced data and insight', 'Locates leaks from a distance, reducing the need for close contact with hazardous areas', 'Reduced downtime and risk', 'Early warning and continuous monitoring'] },

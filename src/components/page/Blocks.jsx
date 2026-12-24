@@ -66,10 +66,10 @@ function Compare({ before, after }) {
 function Toolstring({ items }) {
   return (
     <ul className="rounded-lg border border-ink/10 bg-white">
-      {items.map(({ title, ...image }) => (
+      {items.map(({ title, small, ...image }) => (
         <li key={title} className="grid items-center gap-6 border-b border-ink/10 p-6 last:border-0 md:p-8 lg:grid-cols-12 lg:gap-12">
           <h3 className="text-[22px] leading-tight lg:col-span-4">{title}</h3>
-          <Image {...image} alt="" sizes="(min-width: 1024px) 60vw, 100vw" className="h-auto w-full lg:col-span-8" />
+          <Image {...image} alt="" sizes="(min-width: 1024px) 60vw, 100vw" className={`h-auto w-full lg:col-span-8 ${small ? 'max-w-[320px]' : ''}`} />
         </li>
       ))}
     </ul>

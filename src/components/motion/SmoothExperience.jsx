@@ -93,7 +93,20 @@ export default function SmoothExperience() {
     });
 
     ScrollTrigger.refresh();
-    return () => context.revert();
+
+    // Filters, search and expanding rows change the page height, which moves every trigger below them.
+    let height = document.body.offsetHeight;
+    const observer = new ResizeObserver(() => {
+      if (document.body.offsetHeight === height) return;
+      height = document.body.offsetHeight;
+      ScrollTrigger.refresh();
+    });
+    observer.observe(document.body);
+
+    return () => {
+      observer.disconnect();
+      context.revert();
+    };
   }, [pathname]);
 
   return null;

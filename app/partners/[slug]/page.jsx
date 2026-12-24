@@ -94,7 +94,7 @@ export default async function PartnerPage({ params }) {
         </section>
       )}
 
-      <ContactBand title={`Put ${partnerLabel(partner).replace(/^Internal/, 'the internal').replace(/^Leak detection/, 'leak detection')} to work.`} />
+      <ContactBand title={`Put ${partnerLabel(partner).replace(/^Field joint/, 'the field joint').replace(/^Leak detection/, 'leak detection')} to work.`} />
     </div>
   );
 }
