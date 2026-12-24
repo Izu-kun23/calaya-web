@@ -1,6 +1,6 @@
 import Clients, { allClients } from '../../src/components/page/Clients';
 import ContactBand from '../../src/components/page/ContactBand';
-import { FlagStrip, OfficeCards } from '../../src/components/page/Offices';
+import { FlagStrip } from '../../src/components/page/Offices';
 import PageHero from '../../src/components/page/PageHero';
 import Picture from '../../src/components/page/Picture';
 import SectionHead from '../../src/components/page/SectionHead';
@@ -37,6 +37,13 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="pb-12 md:pb-20">
+        <div className={container}>
+          <SectionHead title="Serving globally" text="Local expertise and global standards on every project, for consistent quality wherever the asset is." />
+        </div>
+        <div className="mt-12 md:mt-14"><FlagStrip /></div>
+      </section>
+
       <section aria-label="Our key strengths" className="mb-24 bg-steel py-20 text-white md:mb-36 md:py-28">
         <dl className={`${container} grid gap-x-8 gap-y-12 md:grid-cols-3`}>
           {strengths.map(([value, label, text]) => (
@@ -49,14 +56,6 @@ export default function AboutPage() {
             </div>
           ))}
         </dl>
-      </section>
-
-      <section className={section}>
-        <div className={container}>
-          <SectionHead title="Local teams, serving globally" text="Local expertise and global standards on every project, for consistent quality wherever the asset is." />
-        </div>
-        <div className="mt-12 md:mt-14"><FlagStrip /></div>
-        <div className={`${container} mt-6`}><OfficeCards /></div>
       </section>
 
       <Clients clients={allClients} title="Trusted across the oil and gas industry." />
