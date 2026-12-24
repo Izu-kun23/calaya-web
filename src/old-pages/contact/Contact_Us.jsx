@@ -49,8 +49,8 @@ const Contact_Us = () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          // Updated Resend API key for legacy contact form (not used in production build)
-          'Authorization': 'Bearer re_ZxwApSCD_3rGFhmFUKuaWVAc5DjBicGnH'
+          // Legacy page, not used by the site. The key is read from .env and must never be hardcoded here.
+          'Authorization': `Bearer ${process.env.CALAYA_RESEND_API_KEY}`
         },
         body: JSON.stringify({
           from: 'Calaya Engineering <onboarding@resend.dev>',
