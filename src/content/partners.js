@@ -31,7 +31,7 @@ export const partners = [
     type: 'Inspection',
     summary: 'Robots and software that find corrosion under insulation without scaffolding.',
     intro: 'Robotic inspection and 3D data software for pipe corrosion, including corrosion under insulation.',
-    logo: { src: '/assets/arix/arix_image.png', width: 676, height: 242, dark: true },
+    logo: { src: '/assets/partner-logos/arix.png', width: 580, height: 155, background: '#07081b' },
     image: { src: '/assets/arix/arix_image2.png', alt: 'ARIX inspection robot clamped around a pipe' },
     services: ['inspection', 'corrosion-management'],
     blocks: [
@@ -75,7 +75,7 @@ export const partners = [
     type: 'Inspection',
     summary: 'Sound-based inspection of heat exchanger tubes, at three seconds per tube.',
     intro: 'A sound-based system that inspects heat exchanger and process tubes in three seconds each.',
-    logo: { src: '/assets/sound_wave_inspection/soundwave_logo.png', width: 776, height: 402 },
+    logo: { src: '/assets/partner-logos/sound-wave-inspection.png', width: 675, height: 363 },
     image: { src: `${tech}/machone/on-site.jpg`, alt: 'MachOne device inspecting the tubes of a heat exchanger' },
     services: ['inspection'],
     blocks: [
@@ -118,7 +118,7 @@ export const partners = [
     isNew: true,
     summary: 'Smart pig inspection, mechanical decoking and furnace coil cleaning.',
     intro: 'Smart pig inspection, mechanical decoking and cleaning for pipelines and process equipment.',
-    logo: { src: `${tech}/cokebusters/logo.png`, width: 321, height: 151 },
+    logo: { src: '/assets/partner-logos/cokebusters.png', width: 584, height: 133 },
     image: { src: `${tech}/cokebusters/smart-pig-pipeline.jpg`, alt: 'Smart pig travelling through a pipeline' },
     services: ['inspection', 'pipeline-construction'],
     blocks: [
@@ -156,7 +156,7 @@ export const partners = [
     isNew: true,
     summary: 'Subsea inspection of pipelines, risers and structures by ROV or diver.',
     intro: 'Subsea inspection of pipelines, risers and offshore structures, by ROV or by diver.',
-    logo: { src: `${tech}/sonomatic/logo.png`, width: 238, height: 78 },
+    logo: { src: '/assets/partner-logos/sonomatic.png', width: 720, height: 227 },
     image: { src: `${tech}/sonomatic/rov.jpg`, alt: 'ROV deploying an inspection tool on a subsea structure' },
     services: ['inspection'],
     blocks: [
@@ -183,7 +183,7 @@ export const partners = [
     type: 'Inspection',
     summary: 'Real-time monitoring of wire ropes and conveyor belts while they work.',
     intro: 'Real-time online inspection for wire ropes and conveyor belts, while they keep working.',
-    logo: { src: '/assets/tck.w/tck.w_logo.png', width: 386, height: 166 },
+    logo: { src: '/assets/partner-logos/tck-w.png', width: 720, height: 265 },
     image: { src: '/assets/heroes/wire-rope-inspection-4k.jpg', alt: 'TCK.W rope monitor fitted to a port crane' },
     services: ['inspection'],
     blocks: [
@@ -233,6 +233,7 @@ export const partners = [
     type: 'Inspection',
     summary: 'In-line inspection tools and data analysis for onshore and offshore lines.',
     intro: 'Efficient, flexible in-line inspection for onshore and offshore oil and gas pipelines.',
+    logo: { src: '/assets/partner-logos/ip-pipeline.png', width: 176, height: 177 },
     image: { src: '/assets/heroes/ip-pipeline-4k.jpg', alt: 'Technicians handling pipeline inspection equipment offshore' },
     services: ['inspection', 'pipeline-construction'],
     blocks: [
@@ -264,6 +265,7 @@ export const partners = [
     type: 'Inspection',
     summary: 'Camera and image processing systems that see further in turbid water.',
     intro: 'Image capturing and processing technology, including cameras for underwater inspection.',
+    logo: { src: '/assets/partner-logos/i2s.png', width: 397, height: 199, background: '#091a3f' },
     image: { src: '/assets/heroes/underwater-inspection-4k.jpg', alt: 'Seabed captured by an underwater camera' },
     services: ['inspection'],
     blocks: [
@@ -301,7 +303,7 @@ export const partners = [
     type: 'Valves & leak control',
     summary: 'Valve lubricant 601 and sealant 701 for Christmas tree and process valves.',
     intro: 'Valve Lubricant 601 and Valve Sealant 701, field-tested on Christmas tree and process valves.',
-    logo: { src: `${tech}/rs-clare/logo.png`, width: 520, height: 140 },
+    logo: { src: '/assets/partner-logos/rs-clare.png', width: 482, height: 89 },
     image: { src: '/assets/casestudy/rsclare_gallery/gallery4.png', alt: 'Calaya crew servicing a large pipeline valve' },
     services: ['well-services', 'facilities-management'],
     blocks: [
@@ -352,7 +354,7 @@ export const partners = [
     isNew: true,
     summary: 'Online leak sealing, valve calibration, hot tapping and emissions control.',
     intro: 'Online leak sealing and safety valve calibration, carried out without shutting down.',
-    logo: { src: `${tech}/team/logo.png`, width: 163, height: 52 },
+    logo: { src: '/assets/partner-logos/team.png', width: 720, height: 201 },
     image: { src: `${tech}/team/hot-tap.jpg`, alt: 'TEAM technician working on a line intervention tool' },
     services: ['facilities-management', 'pipeline-construction'],
     blocks: [
@@ -485,7 +487,7 @@ export const partners = [
     type: 'Valves & leak control',
     summary: 'Wellhead maintenance, testing and recertification anywhere in the world.',
     intro: 'Wellhead maintenance, testing and equipment solutions, wherever you are in the world.',
-    logo: { src: '/assets/score_global/Score_logo.png', width: 1050, height: 410 },
+    logo: { src: '/assets/partner-logos/score-global.png', width: 720, height: 273 },
     image: { src: '/assets/score_global/wellhead.jpg', alt: 'SCORE technician working on a wellhead' },
     services: ['well-services'],
     blocks: [
@@ -519,7 +521,7 @@ export const partners = [
     type: 'Well services',
     summary: 'Well integrity, tracers, plasma cutting, logging and P&A services.',
     intro: 'Well integrity, reservoir study, cutting, logging and abandonment technologies from one provider.',
-    logo: { src: '/assets/evergreen_energy/evergreen.png', width: 1196, height: 330 },
+    logo: { src: '/assets/partner-logos/evergreen-energy.png', width: 720, height: 193 },
     image: { src: `${tech}/evergreen/perforating.jpg`, alt: 'EverGreen perforating guns, charges and downhole tools', fit: 'contain' },
     services: ['well-services'],
     blocks: [
@@ -584,7 +586,7 @@ export const partners = [
     isNew: true,
     summary: 'Nanomodified sealants that repair micro cracks and stop gas migration.',
     intro: 'Well sealing technology that repairs micro cracks and prevents gas migration.',
-    logo: { src: `${tech}/ts-nano/logo.png`, width: 97, height: 76 },
+    logo: { src: '/assets/partner-logos/ts-nano.png', width: 289, height: 289 },
     image: { src: `${tech}/ts-nano/drums.jpg`, alt: 'Drums of TS-Nano sealant, part A and part B' },
     services: ['well-services'],
     blocks: [
@@ -620,9 +622,8 @@ export const partners = [
     isNew: true,
     summary: 'Milling, cutting, perforating and coiled tubing tools for intervention.',
     intro: 'Downhole intervention tools for drilling, completion, cleanout, fishing and recovery.',
-    logo: { src: `${tech}/thru-tubing/logo.png`, width: 253, height: 81 },
+    logo: { src: '/assets/partner-logos/thru-tubing.png', width: 584, height: 199 },
     image: { src: '/assets/well_services/well_intervention4.jpeg', alt: 'Calaya technician at a wellhead during intervention work' },
-    cardImage: { src: '/assets/well_services/well_intervention2.jpeg', alt: 'Calaya crew rigged up over a well' },
     services: ['well-services'],
     blocks: [
       {
@@ -651,7 +652,7 @@ export const partners = [
     isNew: true,
     summary: 'Downhole measurement of rock strength and stress conditions.',
     intro: 'Downhole measurement of subsurface rock strength and stress conditions.',
-    logo: { src: `${tech}/integrity-insitu/logo.png`, width: 213, height: 52 },
+    logo: { src: '/assets/partner-logos/integrity-insitu.png', width: 538, height: 136 },
     image: { src: `${tech}/integrity-insitu/shear-arm.jpg`, alt: 'Shear head radial arm section of the Integrity InSitu tool' },
     services: ['well-services'],
     blocks: [
@@ -681,7 +682,7 @@ export const partners = [
     type: 'Well services',
     summary: 'Downhole video and caliper surveys, streamed live from the well site.',
     intro: 'Downhole video and intervention: see what is happening in the wellbore.',
-    logo: { src: '/assets/product_partners/DHVI.png', width: 340, height: 199 },
+    logo: { src: '/assets/partner-logos/dhvi.png', width: 586, height: 299, background: '#091120' },
     image: { src: '/assets/dvhi/content1.png', alt: 'Downhole camera and the images it records', fit: 'contain' },
     services: ['well-services', 'inspection'],
     blocks: [
@@ -716,7 +717,7 @@ export const partners = [
     type: 'Well services',
     summary: 'Wellbore cleanout and production evaluation with concentric coiled tubing.',
     intro: 'Wellbore cleanout and production evaluation for under-pressured horizontal wells.',
-    logo: { src: '/assets/quantum_downhole/quantum_logo.png', width: 474, height: 132 },
+    logo: { src: '/assets/partner-logos/quantum-downhole.png', width: 720, height: 147 },
     image: { src: '/assets/heroes/quantum-downhole-4k.jpg', alt: 'Coiled tubing equipment at a well site' },
     services: ['well-services'],
     blocks: [
@@ -744,7 +745,7 @@ export const partners = [
     type: 'Well services',
     summary: 'Ultra-high-speed ESPs and gaslift pumps for artificial lift.',
     intro: 'Bespoke integrated solutions for artificial lift, including the Ultra-High-Speed ESP.',
-    logo: { src: '/assets/product_partners/lex.jpg', width: 200, height: 200 },
+    logo: { src: '/assets/partner-logos/lex-technology.png', width: 720, height: 210 },
     image: { src: '/assets/heroes/artificial-lift-4k.jpg', alt: 'Lex artificial lift pump on a workshop bench' },
     services: ['well-services'],
     blocks: [
@@ -775,7 +776,7 @@ export const partners = [
     type: 'Well services',
     summary: 'Drilling, completion, sand control and artificial lift tools from the UK.',
     intro: 'Drilling, completion and artificial lift tools, engineered in the UK.',
-    logo: { src: '/assets/northern_energy/Northernenergy_logo.png', width: 914, height: 312 },
+    logo: { src: '/assets/partner-logos/northern-energy.png', width: 569, height: 220 },
     image: { src: '/assets/northern_energy/Northernenergy_2.png', alt: 'Northern Energy completion and service tools', fit: 'contain' },
     services: ['well-services'],
     blocks: [
@@ -814,6 +815,7 @@ export const partners = [
     type: 'Well services',
     summary: 'Downhole instrumentation, fiber optics and real-time gauges.',
     intro: 'Innovation and problem-solving in downhole instrumentation worldwide.',
+    logo: { src: '/assets/partner-logos/precise-tool.png', width: 720, height: 134 },
     image: { src: '/assets/heroes/precision-tools-4k.jpg', alt: 'Caliper measuring a machined flange' },
     services: ['well-services'],
     blocks: [
@@ -846,7 +848,7 @@ export const partners = [
     type: 'Well services',
     summary: 'Gauge systems, pressure monitoring and electric gas lift.',
     intro: 'Technical solutions that help you get the most from your assets.',
-    logo: { src: '/assets/sage_rider/sage_rider_logo.jpg', width: 400, height: 195, dark: true },
+    logo: { src: '/assets/partner-logos/sage-rider.png', width: 378, height: 166, background: '#000000' },
     image: { src: '/assets/images/Useable_Images/image5.jpg', alt: 'Engineer inspecting field equipment' },
     services: ['well-services'],
     blocks: [
@@ -872,6 +874,7 @@ export const partners = [
     type: 'Corrosion & coatings',
     summary: 'Sensors that show the condition of a coating before corrosion starts.',
     intro: 'Coating condition measured early, before corrosion becomes a problem.',
+    logo: { src: '/assets/partner-logos/c-cube.png', width: 206, height: 299 },
     image: { src: `${tech}/c-cube/sensor.jpg`, alt: 'C-Cube handheld sensor on a coated pipe' },
     services: ['corrosion-management', 'inspection'],
     blocks: [
@@ -943,7 +946,7 @@ export const partners = [
     isNew: true,
     summary: 'Hull cleaning that collects marine fouling and keeps it out of the port.',
     intro: 'Hull cleaning that collects marine fouling instead of releasing it into the water.',
-    logo: { src: `${tech}/hullwiper/logo.png`, width: 347, height: 212 },
+    logo: { src: '/assets/partner-logos/hullwiper.png', width: 496, height: 297 },
     image: { src: `${tech}/hullwiper/rov-launch.jpg`, alt: 'HullWiper vehicle being launched beside a vessel' },
     services: ['facilities-management'],
     blocks: [
@@ -963,6 +966,7 @@ export const partners = [
     isNew: true,
     summary: 'Gas leak cameras, drones and continuous emission monitoring.',
     intro: 'Gas leak detection, drone monitoring and continuous emission monitoring.',
+    logo: { src: '/assets/partner-logos/oss-environ.png', width: 578, height: 94 },
     image: { src: `${tech}/oss-environ/continuous-monitoring.jpg`, alt: 'Continuous emission monitoring camera and thermal display', fit: 'contain' },
     services: ['inspection', 'facilities-management'],
     blocks: [
@@ -987,6 +991,7 @@ export const partners = [
     type: 'Safety & environment',
     summary: 'All-natural bio-remediation for hydrocarbon spills on land and water.',
     intro: 'An all-natural, organic solution that rapidly bio-remediates hydrocarbons in soil and water.',
+    logo: { src: '/assets/partner-logos/remediade.png', width: 514, height: 204 },
     image: { src: '/assets/heroes/spill-response-4k.jpg', alt: 'Crew deploying a boom during an oil spill cleanup' },
     services: ['facilities-management'],
     blocks: [
@@ -1029,6 +1034,7 @@ export const partners = [
     type: 'Safety & environment',
     summary: 'Fire extinguishers and firefighting systems for industrial sites.',
     intro: 'Fire suppression systems that respond fast, from extinguishers to full installations.',
+    logo: { src: '/assets/partner-logos/shootfire.png', width: 720, height: 308 },
     image: { src: '/assets/heroes/fire-suppression-4k.jpg', alt: 'Fire monitor spraying water at an industrial fire' },
     services: ['facilities-management', 'procurement'],
     blocks: [
@@ -1058,7 +1064,7 @@ export const partners = [
     type: 'Equipment & measurement',
     summary: 'ATEX, UKEX and IECEx certified gas analysis and monitoring.',
     intro: 'Specialist gas analysis and monitoring systems, used around the world.',
-    logo: { src: '/assets/gas_data/gasdata_logo.png', width: 960, height: 254 },
+    logo: { src: '/assets/partner-logos/gas-data.png', width: 572, height: 127 },
     image: { src: '/assets/gas_data/gas_data2.png', alt: 'Pressure gauges on a gas line' },
     services: ['procurement', 'inspection'],
     blocks: [
@@ -1088,6 +1094,7 @@ export const partners = [
     type: 'Equipment & measurement',
     summary: 'Gas flow meters for well testing and critical industrial processes.',
     intro: 'Gas flow meters for applications around the globe, with specialist expertise in well testing.',
+    logo: { src: '/assets/partner-logos/gm-flow.png', width: 269, height: 199 },
     image: { src: '/assets/product_partners/gm_flow.jpg', alt: 'GM Flow meter in the workshop' },
     services: ['procurement', 'well-services'],
     blocks: [
@@ -1115,6 +1122,7 @@ export const partners = [
     type: 'Equipment & measurement',
     summary: 'Lubrication equipment, pumps, meters and fluid management.',
     intro: 'Lubrication equipment and fluid management from a world-leading manufacturer.',
+    logo: { src: '/assets/partner-logos/samoa.png', width: 268, height: 232 },
     image: { src: '/assets/product_partners/samoa.png', alt: 'Range of Samoa pumps and lubrication equipment', fit: 'contain' },
     services: ['procurement', 'facilities-management'],
     blocks: [
@@ -1131,7 +1139,7 @@ export const partners = [
     type: 'Equipment & measurement',
     summary: 'Calibration, inspection and surveying of storage and marine tanks.',
     intro: 'Calibration, inspection and surveying for storage and marine tanks.',
-    logo: { src: '/assets/tomojit_ghosh/TGC_logo.png', width: 510, height: 192, dark: true },
+    logo: { src: '/assets/partner-logos/tomojit-ghosh.png', width: 498, height: 180, background: '#000000' },
     image: { src: '/assets/tomojit_ghosh/TGC_1.png', alt: 'Tomojit Ghosh Calibration surveyors with a laser scanner', fit: 'contain' },
     services: ['inspection', 'procurement'],
     blocks: [

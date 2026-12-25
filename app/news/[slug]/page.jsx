@@ -1,4 +1,4 @@
-import Blocks from '../../../src/components/page/Blocks';
+import Blocks, { blockTones } from '../../../src/components/page/Blocks';
 import ContactBand from '../../../src/components/page/ContactBand';
 import NewsRow from '../../../src/components/page/NewsRow';
 import PageHero from '../../../src/components/page/PageHero';
@@ -16,10 +16,11 @@ export async function generateMetadata({ params }) {
 
 export default async function ArticlePage({ params }) {
   const { slug, type, title, summary, image, video, partner, blocks } = getArticle((await params).slug);
+  const tones = blockTones(blocks, 1);
 
   return (
     <div className="bg-white text-ink">
-      <PageHero label={type} title={title} intro={summary} image={video ? null : image}>
+      <PageHero label={type} title={title} intro={summary} image={video ? null : image} wide={Boolean(video)}>
         {video && (
           <video controls playsInline preload="metadata" poster={image.src} className="aspect-video w-full rounded-lg bg-ink object-contain">
             <source src={video} type="video/mp4" />
@@ -28,9 +29,9 @@ export default async function ArticlePage({ params }) {
       </PageHero>
       <Blocks blocks={blocks} />
       {partner && (
-        <div className={`${container} ${section} -mt-12 md:-mt-20`}><ArrowLink href={`/partners/${partner}`}>More about this technology</ArrowLink></div>
+        <div className={`${section} ${tones[blocks.length - 1]}`}><div className={`${container} -mt-12 md:-mt-16`}><ArrowLink href={`/partners/${partner}`}>More about this technology</ArrowLink></div></div>
       )}
-      <section className={section}>
+      <section className={`${section} ${tones[blocks.length]}`}>
         <div className={container}><h2 data-lines className={sectionTitle}>More from Calaya</h2></div>
         <div className="mt-12"><NewsRow articles={news.filter((article) => article.slug !== slug)} /></div>
       </section>

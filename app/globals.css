@@ -5,7 +5,31 @@
 /* Shared design layer: base styles, page behaviour, and the motion that runs without JavaScript. */
 :root {
   --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --mist: #edf1f7;
+  --sky: #dce5f4;
+  --card: #f1f4f9;
+  --card-hover: #dce5f4;
+  --label: #dce5f4;
 }
+
+/* Section backgrounds. Each one also sets the colour of the cards and labels on it. */
+.tone-white { background-color: #fff; }
+.tone-mist, .tone-sky { --card: #fff; --label: #fff; }
+.tone-mist { background-color: var(--mist); }
+.tone-sky { background-color: var(--sky); --card-hover: #f4f7fc; }
+.tone-steel { background-color: #163d7a; color: #fff; }
+
+/* Full-width section spacing. Neighbours of the same colour read as one, so only one gap shows between them. */
+.band { padding-block: 6rem; }
+@media (min-width: 768px) { .band { padding-block: 8rem; } }
+.tone-white + .band.tone-white,
+.tone-mist + .band.tone-mist,
+.tone-sky + .band.tone-sky,
+.tone-steel + .band.tone-steel { padding-top: 0; }
+
+/* Page opening with a photo: the colour stops partway down the photo. */
+.hero-split { --label: #fff; background-image: linear-gradient(var(--sky) calc(100% - 13rem), transparent 0); }
+@media (min-width: 768px) { .hero-split { background-image: linear-gradient(var(--sky) calc(100% - 20rem), transparent 0); } }
 
 html,
 body {

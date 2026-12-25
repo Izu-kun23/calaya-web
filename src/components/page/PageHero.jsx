@@ -2,10 +2,10 @@ import SectionLabel from '../ui/SectionLabel';
 import Picture from './Picture';
 import { container } from './styles';
 
-// Opening of an inner page: large headline, short introduction, then an optional wide photo.
-export default function PageHero({ label, title, intro, image, children }) {
+// Opening of an inner page: large headline, short introduction, then an optional wide photo (or wide children, such as a video).
+export default function PageHero({ label, title, intro, image, wide = false, children }) {
   return (
-    <section className="pb-20 pt-32 md:pb-28 md:pt-44">
+    <section className={`pb-20 pt-32 md:pb-28 md:pt-44 ${image || wide ? 'tone-white hero-split' : 'tone-sky'}`}>
       <div className={container}>
         <div className="hero-fade"><SectionLabel>{label}</SectionLabel></div>
         <div className="mt-5 grid gap-x-12 gap-y-8 lg:grid-cols-12 lg:items-end">

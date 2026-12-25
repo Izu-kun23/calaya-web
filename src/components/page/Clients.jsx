@@ -19,7 +19,7 @@ export const allClients = [
 
 export default function Clients({ clients = featuredClients, title = 'Chosen by teams responsible for critical assets.' }) {
   return (
-    <section className="overflow-hidden pb-24 md:pb-32">
+    <section className="band tone-white overflow-hidden">
       <div className={`${container} text-center`}>
         <SectionLabel>Our clients</SectionLabel>
         <h2 data-lines className={`mx-auto mt-5 max-w-[900px] ${sectionTitle}`}>{title}</h2>

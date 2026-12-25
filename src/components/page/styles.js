@@ -3,7 +3,11 @@ export const container = 'mx-auto w-full max-w-[1440px] px-5 md:px-10';
 export const sectionTitle = 'text-[34px] leading-[1.12] md:text-[44px] lg:text-[56px] lg:leading-[1.07]';
 export const statement = 'text-[28px] leading-[1.2] md:text-[36px] lg:text-[42px]';
 export const body = 'text-base leading-relaxed text-ink/70 lg:text-lg';
-export const section = 'pb-24 md:pb-36';
+// Pair with a tone-* class from globals.css.
+export const section = 'band';
+// Order of background colours for pages built from a list of sections.
+const cycle = ['tone-white', 'tone-mist', 'tone-white', 'tone-sky'];
+export const toneAt = (index) => cycle[index % cycle.length];
 export const zoom = 'transition-transform duration-1000 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]';
 
 // On phones a long list becomes one row to swipe through; from tablet up it is a grid (each list adds its own columns).

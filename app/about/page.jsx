@@ -23,7 +23,7 @@ export default function AboutPage() {
     <div className="bg-white text-ink">
       <PageHero label="About us" title="Delivering excellence since 2005." intro="One of the leading oil and gas service providers, with a robust track record for excellence in service delivery." image={{ src: '/assets/heroes/technical-manpower-4k.jpg', alt: 'Calaya technicians working on a wellhead' }} />
 
-      <section className={section}>
+      <section className={`${section} tone-white`}>
         <div className={container}>
           <p data-lines className={`max-w-[1120px] font-medium tracking-[-.02em] ${statement} lg:!text-[48px] lg:!leading-[1.15]`}>We pair keen knowledge of the oil and gas industry with credible OEM partners, and deliver on schedule for clients at every scale.</p>
           <div className="mt-16 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -37,14 +37,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="pb-12 md:pb-20">
+      <section className="band tone-mist !pb-12 md:!pb-20">
         <div className={container}>
           <SectionHead title="Serving globally" text="Local expertise and global standards on every project, for consistent quality wherever the asset is." />
         </div>
         <div className="mt-12 md:mt-14"><FlagStrip /></div>
       </section>
 
-      <section aria-label="Our key strengths" className="mb-24 bg-steel py-20 text-white md:mb-36 md:py-28">
+      <section aria-label="Our key strengths" className="bg-steel py-20 text-white md:py-28">
         <dl className={`${container} grid gap-x-8 gap-y-12 md:grid-cols-3`}>
           {strengths.map(([value, label, text]) => (
             <div key={label} data-reveal className="border-t border-white/30 pt-6">

@@ -23,7 +23,8 @@ module.exports = {
     extend: {
       colors: {
         ink: '#081122',
-        paper: '#FBFAF9',
+        // Set per section by the .tone-* classes in globals.css
+        card: { DEFAULT: 'var(--card)', hover: 'var(--card-hover)' },
         brand: { DEFAULT: '#D9272E', dark: '#B91F25', tint: '#FBE4E4' },
         steel: { DEFAULT: '#163D7A', tint: '#DCE5F4' },
       },
