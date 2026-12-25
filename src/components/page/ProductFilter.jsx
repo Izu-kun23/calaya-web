@@ -21,23 +21,28 @@ export default function ProductFilter({ types, groups, items }) {
   const shown = type ? items.filter((item) => item.type === type) : items;
 
   return (
-    <div className={section}>
-      <div className={container}>
-        <div role="group" aria-label="Filter by type of work" className="swipe-row flex gap-2 border-t border-ink/15 pt-8 max-md:-mx-5 max-md:overflow-x-auto max-md:px-5 max-md:pb-1 md:flex-wrap">
+    <>
+      <div className={`tone-white pt-8 ${type ? 'pb-24 md:pb-32' : ''}`}>
+        <div className={container}>
+          <div role="group" aria-label="Filter by type of work" className="swipe-row flex gap-2 max-md:-mx-5 max-md:overflow-x-auto max-md:px-5 max-md:pb-1 md:flex-wrap">
           {options.map(([value, label, count]) => (
-            <button key={label} type="button" aria-pressed={type === value} onClick={() => setType(value)} className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-5 text-[15px] font-medium transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 ${type === value ? 'bg-ink text-white' : 'bg-paper text-ink hover:bg-steel-tint'}`}>
+            <button key={label} type="button" aria-pressed={type === value} onClick={() => setType(value)} className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-5 text-[15px] font-medium transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 ${type === value ? 'bg-ink text-white' : 'bg-card text-ink hover:bg-card-hover'}`}>
               {label}<span className={type === value ? 'text-white/70' : 'text-ink/60'}>{count}</span>
             </button>
           ))}
         </div>
         <p aria-live="polite" className="sr-only">{shown.length} products and partners shown</p>
-        {type ? <div className="mt-10"><Grid items={shown} /></div> : groups.map((group) => (
-          <section key={group.title} className="mt-20 md:mt-28">
+        {type && <div className="mt-10"><Grid items={shown} /></div>}
+        </div>
+      </div>
+      {!type && groups.map((group, index) => (
+        <section key={group.title} className={`${section} ${index % 2 ? 'tone-sky' : 'tone-white'} ${index === 0 ? '!pt-16 md:!pt-20' : ''}`}>
+          <div className={container}>
             <SectionHead title={group.title} text={group.text} />
             <div className="mt-10 md:mt-12"><Grid row items={group.slugs.map((slug) => items.find((item) => item.slug === slug))} /></div>
-          </section>
-        ))}
-      </div>
-    </div>
+          </div>
+        </section>
+      ))}
+    </>
   );
 }

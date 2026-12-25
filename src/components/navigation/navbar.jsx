@@ -79,7 +79,8 @@ export default function Navbar() {
     products: isActive('/products') || isActive('/partners'),
     company: company.some(([, , href]) => isActive(href)),
   };
-  const overHero = pathname === '/' && atTop && !menu;
+  const clear = atTop && !menu;
+  const overHero = pathname === '/' && clear;
   const linkClass = (current) => `group relative inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium after:absolute after:inset-x-0 after:bottom-1.5 after:h-0.5 after:origin-left after:bg-brand after:transition-transform after:duration-300 ${current ? 'after:scale-x-100' : 'after:scale-x-0'} ${focusRing}`;
 
   const topLink = (label, href, current = isActive(href)) => (
@@ -103,7 +104,7 @@ export default function Navbar() {
     <>
       <header
         ref={header}
-        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] focus-within:translate-y-0 ${hidden && !drawerOpen ? '-translate-y-full' : 'translate-y-0'} ${overHero ? 'bg-transparent text-white' : 'bg-white text-ink'}`}
+        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] focus-within:translate-y-0 ${hidden && !drawerOpen ? '-translate-y-full' : 'translate-y-0'} ${clear ? 'bg-transparent' : 'bg-white'} ${overHero ? 'text-white' : 'text-ink'}`}
       >
         <nav className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-5 md:px-10" aria-label="Primary navigation">
           <Link href="/" className={`relative block shrink-0 rounded-sm ${focusRing}`} aria-label="Calaya Engineering home">
@@ -130,7 +131,7 @@ export default function Navbar() {
               <p className="max-w-[14ch] text-[32px] font-medium leading-[1.15] tracking-[-.02em]">Built for complex field operations.</p>
               <div className="grid grid-cols-2 gap-2">
                 {services.map(([label, href]) => (
-                  <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} className={`group flex min-h-14 items-center justify-between rounded-lg px-5 text-base font-medium transition-colors ${focusRing} ${isActive(href) ? 'bg-steel-tint' : 'bg-paper hover:bg-steel-tint'}`}>
+                  <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} className={`group flex min-h-14 items-center justify-between rounded-lg px-5 text-base font-medium transition-colors ${focusRing} ${isActive(href) ? 'bg-steel-tint' : 'bg-card hover:bg-steel-tint'}`}>
                     {label}<ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </Link>
                 ))}
@@ -142,7 +143,7 @@ export default function Navbar() {
           <div id="company-menu" className="hero-fade absolute inset-x-0 top-full hidden border-t border-ink/10 bg-white pb-10 pt-8 lg:block">
             <div className="mx-auto grid max-w-[1440px] grid-cols-4 gap-2 px-10">
               {company.map(([label, text, href]) => (
-                <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} className={`group rounded-lg p-6 transition-colors ${focusRing} ${isActive(href) ? 'bg-steel-tint' : 'bg-paper hover:bg-steel-tint'}`}>
+                <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} className={`group rounded-lg p-6 transition-colors ${focusRing} ${isActive(href) ? 'bg-steel-tint' : 'bg-card hover:bg-steel-tint'}`}>
                   <span className="flex items-center justify-between text-xl font-medium tracking-[-.01em]">{label}<ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
                   <span className="mt-10 block text-[15px] leading-normal text-ink/70">{text}</span>
                 </Link>

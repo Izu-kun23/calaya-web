@@ -7,7 +7,7 @@ import { zoom } from './styles';
 export default function PartnerCard({ partner, className = '' }) {
   const image = partner.cardImage || partner.image;
   return (
-    <Link href={`/partners/${partner.slug}`} className={`group flex flex-col rounded-lg bg-paper transition-colors duration-500 hover:bg-steel-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 ${className}`}>
+    <Link href={`/partners/${partner.slug}`} className={`group flex flex-col rounded-lg bg-card transition-colors duration-500 hover:bg-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 ${className}`}>
       <Picture src={image.src} fit={image.fit} sizes="(min-width: 1024px) 34vw, (min-width: 768px) 50vw, 100vw" className={`aspect-[3/2] rounded-b-none ${image.fit === 'contain' ? '!bg-white' : ''}`} imageClassName={zoom} />
       <span className="flex flex-1 flex-col p-6">
         <span className="text-[15px] text-ink/70">{partner.type}</span>

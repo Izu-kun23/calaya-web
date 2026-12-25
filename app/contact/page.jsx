@@ -17,7 +17,7 @@ export default function ContactPage() {
     <div className="bg-white text-ink">
       <PageHero label="Contact" title="Let’s collaborate." intro="We are open to working with leading oil and gas providers worldwide. Reach out to discuss how we can support your next project." />
 
-      <section className={section}>
+      <section className={`${section} tone-white`}>
         <div className={`${container} grid gap-14 lg:grid-cols-12 lg:gap-12`}>
           <div className="lg:col-span-4">
             <dl className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-1">
@@ -27,26 +27,26 @@ export default function ContactPage() {
               <div className="border-t border-ink/15 py-7">
                 <dt className="text-[15px] text-ink/70">Follow us</dt>
                 <dd className="mt-3 flex gap-2">
-                  {socials.map(([Icon, href, label]) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid size-12 place-items-center rounded-full bg-paper transition-colors hover:bg-ink hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"><Icon className="size-5" /></a>)}
+                  {socials.map(([Icon, href, label]) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid size-12 place-items-center rounded-full bg-card transition-colors hover:bg-ink hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"><Icon className="size-5" /></a>)}
                 </dd>
               </div>
             </dl>
           </div>
-          <div className="rounded-lg bg-paper p-6 md:p-10 lg:col-span-8 lg:p-14">
+          <div className="rounded-lg bg-card p-6 md:p-10 lg:col-span-8 lg:p-14">
             <h2 className="text-[28px] leading-tight lg:text-[42px]">Send us a message</h2>
             <ContactForm />
           </div>
         </div>
       </section>
 
-      <section className={section}>
+      <section className={`${section} tone-mist`}>
         <div className={container}>
           <SectionHead title="Our offices" text="Local expertise and global standards, with consistent quality and service delivery wherever you are." />
           <div className="mt-12 md:mt-14"><OfficeCards /></div>
         </div>
       </section>
 
-      <section className="pb-24 md:pb-32">
+      <section className="band tone-white">
         <div className={container}>
           <SectionHead title="Visit our headquarters" text={headquarters.address} />
           <iframe src={map} title="Map of Calaya Engineering headquarters in Port Harcourt" loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade" className="mt-12 block h-[420px] w-full rounded-lg border-0 bg-steel-tint md:h-[560px]" />

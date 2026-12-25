@@ -6,7 +6,7 @@ export const metadata = { title: 'Page not found | Calaya Engineering' };
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[80svh] items-center bg-white text-ink [&>section]:w-full">
+    <div className="flex min-h-[80svh] items-center tone-sky text-ink [&>section]:w-full">
       <PageHero label="Error 404" title="Page not found." intro="The page may have moved, or the address may be incorrect. These links will get you back on track.">
         <div className="flex flex-wrap items-center gap-x-8 gap-y-5 border-t border-ink/15 pt-10">
           <PillButton href="/" tone="brand">Return home</PillButton>

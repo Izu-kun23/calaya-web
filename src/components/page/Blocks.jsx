@@ -5,7 +5,7 @@ import Cards, { Points } from './Cards';
 import Gallery from './Gallery';
 import Picture from './Picture';
 import SectionHead from './SectionHead';
-import { body, container, section, sectionTitle, statement } from './styles';
+import { body, container, section, sectionTitle, statement, toneAt } from './styles';
 
 function Split({ label, title, text, points, image, reverse }) {
   return (
@@ -23,10 +23,9 @@ function Split({ label, title, text, points, image, reverse }) {
   );
 }
 
-function List({ title, text, items, tone }) {
-  const steel = tone === 'steel';
+function List({ title, text, items, steel }) {
   return (
-    <div className={`grid gap-10 lg:grid-cols-12 lg:gap-12 ${steel ? 'rounded-lg bg-steel p-6 text-white md:p-12 lg:p-16' : ''}`}>
+    <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
       <h2 data-lines className={`max-w-[480px] ${items.length ? 'lg:col-span-5' : 'lg:col-span-4'} ${statement}`}>{title}</h2>
       {items.length > 0 ? (
         <ul className={`grid content-start lg:col-span-7 ${items.length > 6 || !steel ? 'sm:grid-cols-2 sm:gap-x-10' : ''}`}>
@@ -84,14 +83,14 @@ function Cases({ items }) {
           <summary className="grid cursor-pointer list-none items-center gap-x-8 gap-y-2 py-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink md:grid-cols-[1fr_1fr_auto] [&::-webkit-details-marker]:hidden">
             <h3 className="text-[22px] leading-tight lg:text-[26px]">{item.title}</h3>
             <p className="text-base text-ink/70">{item.result}</p>
-            <span aria-hidden="true" className="hidden size-11 place-items-center rounded-full bg-paper transition-colors group-hover:bg-steel-tint md:grid"><ChevronDown className="size-5 transition-transform duration-300 group-open:rotate-180" /></span>
+            <span aria-hidden="true" className="hidden size-11 place-items-center rounded-full bg-card transition-colors group-hover:bg-steel-tint md:grid"><ChevronDown className="size-5 transition-transform duration-300 group-open:rotate-180" /></span>
           </summary>
           <div className="grid gap-10 pb-12 pt-2 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
               <p className={`max-w-[720px] ${body}`}>{item.text}</p>
               {item.image && <Picture {...item.image} sizes="(min-width: 1024px) 50vw, 100vw" className="mt-8 aspect-[4/3] max-w-[720px]" />}
             </div>
-            <dl className="grid content-start gap-6 rounded-lg bg-paper p-6 lg:col-span-5 lg:p-8">
+            <dl className="grid content-start gap-6 rounded-lg bg-card p-6 lg:col-span-5 lg:p-8">
               {[['Client', item.client], ['Application', item.application], ['Products', item.products]].map(([term, value]) => (
                 <div key={term}><dt className="text-[15px] text-ink/70">{term}</dt><dd className="mt-1 text-lg font-medium leading-snug">{value}</dd></div>
               ))}
@@ -106,14 +105,23 @@ function Cases({ items }) {
 
 const withHead = { cards: Cards, compare: Compare, toolstring: Toolstring, gallery: Gallery, cases: Cases };
 
+const isSteel = (block) => block.type === 'list' && block.tone === 'steel';
+
+// Background of every block, plus as many sections as the page adds after them.
+export function blockTones(blocks, after = 0) {
+  let step = 0;
+  return [...blocks, ...Array(after).fill({})].map((block) => (isSteel(block) ? 'tone-steel' : toneAt(step++)));
+}
+
 export default function Blocks({ blocks }) {
+  const tones = blockTones(blocks);
   return blocks.map((block, index) => {
     const Body = withHead[block.type];
     return (
-      <section key={index} className={section}>
+      <section key={index} className={`${section} ${tones[index]}`}>
         <div className={container}>
           {block.type === 'split' && <Split {...block} />}
-          {block.type === 'list' && <List {...block} />}
+          {block.type === 'list' && <List {...block} steel={isSteel(block)} />}
           {block.type === 'specs' && <Specs {...block} />}
           {block.type === 'statement' && <p data-lines className={`max-w-[1080px] font-medium tracking-[-.02em] ${sectionTitle} lg:!text-[48px] lg:!leading-[1.15]`}>{block.text}</p>}
           {Body && (

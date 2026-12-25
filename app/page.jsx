@@ -86,7 +86,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="at-a-glance" data-scatter className="relative lg:h-[240vh] lg:motion-reduce:h-auto">
+      <section id="at-a-glance" data-scatter className="tone-sky relative lg:h-[240vh] lg:motion-reduce:h-auto">
         <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:min-h-[720px] lg:items-center lg:overflow-hidden">
           <div className={`${container} py-24 text-center lg:py-0`}>
             <div className="mx-auto max-w-[760px]">
@@ -108,7 +108,7 @@ export default function HomePage() {
 
       <Clients />
 
-      <section className="pb-24 md:pb-36">
+      <section className="band tone-mist">
         <div className={container}>
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div className="max-w-[720px]">
@@ -120,7 +120,7 @@ export default function HomePage() {
           </div>
           <div className="mt-14 grid gap-5">
             {projects.map((project) => (
-              <Link key={project.title} href="/projects" className={`group grid overflow-hidden rounded-lg bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 lg:sticky lg:h-[min(640px,calc(100vh-200px))] lg:min-h-[460px] lg:grid-cols-[1.15fr_1fr] ${project.offset}`}>
+              <Link key={project.title} href="/projects" className={`group grid overflow-hidden rounded-lg bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 lg:sticky lg:h-[min(640px,calc(100vh-200px))] lg:min-h-[460px] lg:grid-cols-[1.15fr_1fr] ${project.offset}`}>
                 <div className="order-2 flex flex-col justify-between gap-10 p-6 md:p-10 lg:order-1 lg:p-14">
                   <div className="max-w-[480px]">
                     <h3 className="text-[28px] leading-tight lg:text-[34px]">{project.title}</h3>
@@ -143,7 +143,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="capabilities" className="scroll-mt-10 pb-24 md:pb-36">
+      <section id="capabilities" className="band tone-white">
         <div className={container}>
           <div className="text-center">
             <SectionLabel>What we do</SectionLabel>
@@ -151,7 +151,7 @@ export default function HomePage() {
           </div>
           <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {services.map((service, index) => (
-              <Link key={service.title} href={service.href} data-reveal className={`group relative flex min-h-[300px] flex-col justify-between gap-12 overflow-hidden rounded-lg bg-paper p-6 transition-colors duration-500 hover:bg-steel-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink ${index === 0 ? 'lg:row-span-2' : ''} ${index === services.length - 1 ? 'lg:col-span-2' : ''}`}>
+              <Link key={service.title} href={service.href} data-reveal className={`group relative flex min-h-[300px] flex-col justify-between gap-12 overflow-hidden rounded-lg bg-card p-6 transition-colors duration-500 hover:bg-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink ${index === 0 ? 'lg:row-span-2' : ''} ${index === services.length - 1 ? 'lg:col-span-2' : ''}`}>
                 <div className="flex items-start justify-between">
                   <IconTile icon={service.icon} tint={service.tint} />
                   <ArrowUpRight aria-hidden="true" className="size-5 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-1 group-hover:translate-x-1" />
@@ -171,7 +171,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="pb-24 md:pb-36">
+      <section className="band tone-sky">
         <div className={`${container} grid gap-12 lg:grid-cols-12`}>
           <div className="lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
             <SectionLabel>How we work</SectionLabel>
@@ -179,7 +179,7 @@ export default function HomePage() {
           </div>
           <ol className="grid gap-4 lg:col-span-7">
             {steps.map((step) => (
-              <li key={step.title} data-reveal className="rounded-lg bg-paper p-6 md:p-10">
+              <li key={step.title} data-reveal className="rounded-lg bg-card p-6 md:p-10">
                 <IconTile icon={step.icon} tint={step.tint} />
                 <h3 className="mt-12 text-[28px] leading-tight lg:text-[34px]">{step.title}</h3>
                 <p className="mt-4 max-w-[560px] text-base leading-relaxed text-ink/70 lg:text-lg">{step.text}</p>
@@ -192,7 +192,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="pb-24 md:pb-36">
+      <section className="band tone-white">
         <div className={container}>
           <SectionHead title="Latest from Calaya" text="Our recent achievements, project updates and industry insights." />
         </div>

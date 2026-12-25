@@ -43,7 +43,7 @@ export function OfficeCards() {
   return (
     <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {offices.map((office) => (
-        <li key={office.country} data-reveal className="flex min-w-0 flex-col rounded-lg bg-paper p-6 lg:p-8">
+        <li key={office.country} data-reveal className="flex min-w-0 flex-col rounded-lg bg-card p-6 lg:p-8">
           <div className="flex items-center gap-5">
             <Flag office={office} className="size-16" />
             <div><h3 className="text-2xl leading-tight">{office.country}</h3><p className="mt-1 text-[15px] text-ink/70">{office.role}</p></div>

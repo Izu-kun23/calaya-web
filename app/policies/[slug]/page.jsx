@@ -20,7 +20,7 @@ export default async function PolicyPage({ params }) {
     <div className="bg-white text-ink">
       <PageHero label="Policies" title={title} intro={intro} image={image} />
 
-      <section className={section}>
+      <section className={`${section} tone-white`}>
         <div className={`${container} grid gap-12 lg:grid-cols-12`}>
           <div className="lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
             <h2 data-lines className={`max-w-[480px] ${statement}`}>Calaya Engineering Services Limited is committed to:</h2>
@@ -28,7 +28,7 @@ export default async function PolicyPage({ params }) {
           </div>
           <ul className="grid gap-4 lg:col-span-7">
             {commitments.map(([heading, text]) => (
-              <li key={heading} data-reveal className="rounded-lg bg-paper p-6 md:p-10">
+              <li key={heading} data-reveal className="rounded-lg bg-card p-6 md:p-10">
                 <h3 className="text-[26px] leading-tight lg:text-[30px]">{heading}</h3>
                 <p className={`mt-4 max-w-[600px] ${body}`}>{text}</p>
               </li>
@@ -37,16 +37,14 @@ export default async function PolicyPage({ params }) {
         </div>
       </section>
 
-      <section className={section}>
-        <div className={container}>
-          <div className="grid gap-8 rounded-lg bg-steel p-6 text-white md:p-12 lg:grid-cols-12 lg:p-16">
-            <h2 className={`lg:col-span-5 ${statement}`}>{closing[0]}</h2>
-            <p className="max-w-[640px] text-lg leading-relaxed text-white/85 lg:col-span-7 lg:text-xl">{closing[1]}</p>
-          </div>
+      <section className="bg-steel py-20 text-white md:py-28">
+        <div className={`${container} grid gap-8 lg:grid-cols-12 lg:gap-12`}>
+          <h2 className={`lg:col-span-5 ${statement}`}>{closing[0]}</h2>
+          <p className="max-w-[640px] text-lg leading-relaxed text-white/85 lg:col-span-7 lg:text-xl">{closing[1]}</p>
         </div>
       </section>
 
-      <section className={section}>
+      <section className={`${section} tone-mist`}>
         <div className={`${container} grid gap-10 lg:grid-cols-12 lg:gap-12`}>
           <div className="lg:col-span-5">
             <h2 data-lines className={statement}>What the policy covers</h2>
