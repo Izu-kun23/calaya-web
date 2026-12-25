@@ -1,5 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  // Touch screens keep :hover after a tap, so only apply it where a pointer can hover.
+  future: { hoverOnlyWhenSupported: true },
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
@@ -19,15 +21,20 @@ module.exports = {
       "4xl": "2560px",
     },
     extend: {
+      colors: {
+        ink: '#081122',
+        paper: '#FBFAF9',
+        brand: { DEFAULT: '#D9272E', dark: '#B91F25', tint: '#FBE4E4' },
+        steel: { DEFAULT: '#163D7A', tint: '#DCE5F4' },
+      },
       fontFamily: {
-        // Editorial system from docs/design.md
-        'display': ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
-        'heading': ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
-        'body': ['Inter', 'system-ui', 'sans-serif'],
+        // One family sitewide, self-hosted through @fontsource
+        'display': ['Inter Tight Variable', 'Inter Tight', 'system-ui', 'sans-serif'],
+        'heading': ['Inter Tight Variable', 'Inter Tight', 'system-ui', 'sans-serif'],
+        'body': ['Inter Tight Variable', 'Inter Tight', 'system-ui', 'sans-serif'],
         'data': ['Roboto', 'system-ui', 'sans-serif'],
         
-        // Default to Open Sans for all text
-        'sans': ['Inter', 'system-ui', 'sans-serif'],
+        'sans': ['Inter Tight Variable', 'Inter Tight', 'system-ui', 'sans-serif'],
         'montserrat': ['Montserrat', 'system-ui', 'sans-serif'],
         'open-sans': ['Open Sans', 'system-ui', 'sans-serif'],
         'roboto': ['Roboto', 'system-ui', 'sans-serif'],
