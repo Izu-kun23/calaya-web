@@ -1,14 +1,22 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { partnerLabel } from '../../content/partners';
-import Picture from './Picture';
 import { zoom } from './styles';
 
+// Calaya's own services and equipment carry the Calaya logo.
+const calaya = { src: '/assets/images/calaya_logo_1.png', width: 586, height: 161 };
+
+// Wide logos get more width and square ones less, so they all look about the same size.
+const logoWidth = ({ width, height }) => Math.min(240, Math.round(Math.sqrt((14000 * width) / height)));
+
 export default function PartnerCard({ partner, className = '' }) {
-  const image = partner.cardImage || partner.image;
+  const logo = partner.logo || calaya;
   return (
-    <Link href={`/partners/${partner.slug}`} className={`group flex flex-col rounded-lg bg-card transition-colors duration-500 hover:bg-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 ${className}`}>
-      <Picture src={image.src} fit={image.fit} sizes="(min-width: 1024px) 34vw, (min-width: 768px) 50vw, 100vw" className={`aspect-[3/2] rounded-b-none ${image.fit === 'contain' ? '!bg-white' : ''}`} imageClassName={zoom} />
+    <Link href={`/partners/${partner.slug}`} className={`group flex flex-col overflow-hidden rounded-lg border border-ink/10 bg-card transition-colors duration-500 hover:bg-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 ${className}`}>
+      <span className="flex h-48 items-center justify-center border-b border-ink/10 bg-white px-6" style={{ background: logo.background }}>
+        <Image src={logo.src} alt="" width={logo.width} height={logo.height} sizes="240px" style={{ width: logoWidth(logo) }} className={`h-auto max-w-full ${zoom}`} />
+      </span>
       <span className="flex flex-1 flex-col p-6">
         <span className="text-[15px] text-ink/70">{partner.type}</span>
         <span className="mt-2 flex items-start justify-between gap-4">

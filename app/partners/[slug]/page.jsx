@@ -47,7 +47,7 @@ export default async function PartnerPage({ params }) {
               <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-6">
                 <PillButton href="/contact" tone="brand">Ask about this</PillButton>
                 {logo && (
-                  <span className={`inline-flex h-16 items-center rounded-lg px-5 ${logo.dark ? 'bg-black' : 'border border-ink/10 bg-white'}`}>
+                  <span className="inline-flex h-16 items-center rounded-lg border border-ink/10 bg-white px-5" style={{ background: logo.background }}>
                     <Image src={logo.src} width={logo.width} height={logo.height} alt={`${name} logo`} sizes="180px" className="max-h-10 w-auto max-w-[150px] object-contain" />
                   </span>
                 )}
