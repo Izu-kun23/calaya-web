@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUpRight, ClipboardCheck, Construction, Drill, PackageCh
 import Clients from '../src/components/page/Clients';
 import NewsRow from '../src/components/page/NewsRow';
 import SectionHead from '../src/components/page/SectionHead';
-import { container, sectionTitle, statement } from '../src/components/page/styles';
+import { container, sectionTitle, statement, swipe, swipeItem } from '../src/components/page/styles';
 import ArrowLink, { ArrowLabel } from '../src/components/ui/ArrowLink';
 import IconTile from '../src/components/ui/IconTile';
 import PillButton from '../src/components/ui/PillButton';
@@ -86,7 +86,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="at-a-glance" data-scatter className="tone-sky relative lg:h-[240vh] lg:motion-reduce:h-auto">
+      <section id="at-a-glance" data-scatter className="tone-white relative lg:h-[240vh] lg:motion-reduce:h-auto">
         <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:min-h-[720px] lg:items-center lg:overflow-hidden">
           <div className={`${container} py-24 text-center lg:py-0`}>
             <div className="mx-auto max-w-[760px]">
@@ -171,19 +171,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="band tone-sky">
-        <div className={`${container} grid gap-12 lg:grid-cols-12`}>
-          <div className="lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
-            <SectionLabel>How we work</SectionLabel>
-            <h2 data-lines className={`mt-5 ${sectionTitle}`}>Clarity before activity.</h2>
-          </div>
-          <ol className="grid gap-4 lg:col-span-7">
+      <section className="band tone-white">
+        <div className={container}>
+          <SectionLabel>How we work</SectionLabel>
+          <h2 data-lines className={`mt-5 ${sectionTitle}`}>Clarity before activity.</h2>
+          <ol className={`mt-12 gap-4 md:mt-14 md:grid-cols-3 ${swipe}`}>
             {steps.map((step) => (
-              <li key={step.title} data-reveal className="rounded-lg bg-card p-6 md:p-10">
+              <li key={step.title} data-reveal className={`flex flex-col rounded-lg bg-card p-6 lg:p-10 ${swipeItem}`}>
                 <IconTile icon={step.icon} tint={step.tint} />
                 <h3 className="mt-12 text-[28px] leading-tight lg:text-[34px]">{step.title}</h3>
-                <p className="mt-4 max-w-[560px] text-base leading-relaxed text-ink/70 lg:text-lg">{step.text}</p>
-                <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 border-t border-ink/15 pt-6 text-base font-medium">
+                <p className="mb-7 mt-4 text-base leading-relaxed text-ink/70 lg:text-lg">{step.text}</p>
+                <ul className="mt-auto flex flex-wrap gap-x-6 gap-y-2 border-t border-ink/15 pt-6 text-base font-medium">
                   {step.tags.map((tag) => <li key={tag} className="flex items-center gap-2.5"><span aria-hidden="true" className="size-2.5 rounded-full border-2 border-brand" />{tag}</li>)}
                 </ul>
               </li>
