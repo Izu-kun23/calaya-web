@@ -2,338 +2,86 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Professional Font System - Calaya Engineering */
+/* Shared design layer: base styles, page behaviour, and the motion that runs without JavaScript. */
 :root {
-  /* Font Families */
-  --font-heading: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-data: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-
-  /* Font Weights */
-  --font-weight-light: 300;
-  --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
-  --font-weight-extrabold: 800;
-  --font-weight-black: 900;
-
-  /* Brand Colors */
-  --brand-blue-050: #f4f7fb;
-  --brand-blue-100: #d9e3f5;
-  --brand-blue-200: #b5c5e9;
-  --brand-blue-500: #1f3f8c;
-  --brand-blue-700: #142a5c;
-  --brand-blue-900: #0d1b3d;
-
-  --brand-red-050: #fdf4f4;
-  --brand-red-100: #fbd7d7;
-  --brand-red-500: #c62828;
-  --brand-red-600: #b71c1c;
-
-  /* Neutral Palette */
-  --neutral-050: #f9fafb;
-  --neutral-100: #f3f4f6;
-  --neutral-200: #e5e7eb;
-  --neutral-300: #d1d5db;
-  --neutral-500: #6b7280;
-  --neutral-700: #374151;
-  --neutral-900: #111827;
-
-  /* Layout */
-  --section-spacing: clamp(2.75rem, 6vw, 6rem);
-  --card-radius-lg: 1.5rem;
-  --card-radius-md: 1rem;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
 }
 
-/* Global Font Classes */
-.font-heading {
-  font-family: var(--font-heading);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: -0.025em;
-}
-
-.font-body {
-  font-family: var(--font-body);
-  font-weight: var(--font-weight-regular);
-  line-height: 1.6;
-}
-
-.font-data {
-  font-family: var(--font-data);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: 0.025em;
-}
-
-/* Heading Styles - Montserrat */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
-  font-weight: var(--font-weight-bold);
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-}
-
-h1 {
-  font-weight: var(--font-weight-extrabold);
-  letter-spacing: -0.05em;
-}
-
-h2 {
-  font-weight: var(--font-weight-bold);
-  letter-spacing: -0.03em;
-}
-
-h3 {
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: -0.02em;
-}
-
-/* Body Text - Open Sans */
-body {
-  font-family: var(--font-body);
-  font-weight: var(--font-weight-regular);
-  line-height: 1.6;
-  background: var(--neutral-050);
-  color: var(--neutral-900);
-}
-
-p,
-span,
-div,
-a,
-button {
-  font-family: var(--font-body);
-}
-
-/* Fluid media defaults keep imagery within narrow columns */
-img,
-picture,
-video {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-/* Links */
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: none;
-}
-
-/* Special Content Areas */
-.technical-content,
-.specs,
-.data-table {
-  font-family: var(--font-body);
-  font-weight: var(--font-weight-medium);
-}
-
-/* Statistics and Data - Roboto */
-.statistics,
-.numbers,
-.data-content,
-.metrics,
-.count-up,
-.stat-label {
-  font-family: var(--font-data);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: 0.025em;
-}
-
-/* Banner image zoom-out animation */
-@keyframes banner-zoom-out {
-  0% {
-    transform: scale(1.1);
-  }
-
-  100% {
-    transform: scale(1);
-  }
-}
-
-.animate-banner-zoom-out {
-  animation: banner-zoom-out 8000ms ease-out both;
-}
-
-/* Basic mobile viewport fix */
 html,
 body {
   margin: 0;
-  padding: 0;
   width: 100%;
-  height: 100%;
-  overflow-x: hidden;
-  position: relative;
 }
 
-/* Ensure proper mobile viewport handling */
-* {
-  box-sizing: border-box;
-}
-
-/* Global section helpers */
-.section-shell {
-  padding-block: var(--section-spacing);
-}
-
-.section-inner {
-  width: min(1120px, 100%);
-  margin-inline: auto;
-  padding-inline: clamp(1rem, 5vw, 2.5rem);
-}
-
-/* Card primitives */
-.card-default {
-  border-radius: var(--card-radius-lg);
-  border: 1px solid var(--neutral-200);
+/* Clipping instead of hiding keeps position: sticky working inside the page. */
+body {
+  overflow-x: clip;
   background: #fff;
-  box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.2);
+  color: #081122;
+  font-family: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
+  line-height: 1.6;
 }
 
-.card-outline {
-  border-radius: var(--card-radius-md);
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  background: #fff;
+:is(h1, h2, h3, h4) {
+  font-weight: 500;
+  letter-spacing: -.02em;
+  text-wrap: balance;
 }
 
-/* Button primitives */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 9999px;
-  padding: 0.75rem 1.75rem;
-  font-weight: var(--font-weight-semibold);
-  background: var(--brand-blue-500);
-  color: #fff;
-  transition: background 0.2s ease, transform 0.2s ease;
+.skip-link {
+  position: fixed;
+  top: .75rem;
+  left: .75rem;
+  z-index: 1000;
+  padding: .75rem 1rem;
+  border-radius: 999px;
+  background: #d9272e;
+  color: white;
+  font-weight: 600;
+  transform: translateY(-180%);
+  transition: transform .2s ease;
 }
+.skip-link:focus { transform: translateY(0); }
 
-.btn-primary:hover {
-  background: var(--brand-blue-700);
-  transform: translateY(-1px);
+/* Smooth scrolling (Lenis). */
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* Above-the-fold entrance. CSS keeps it from waiting for the page scripts. */
+.hero-line { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+.hero-line > span { display: flex; align-items: center; animation: hero-rise 1.1s var(--ease-out) both; animation-delay: var(--delay, 0s); }
+.hero-dash { flex: none; width: .9em; height: .055em; margin-right: .22em; background: currentColor; transform-origin: left; animation: hero-dash 1s var(--ease-out) .75s both; }
+.hero-fade { animation: hero-fade .9s var(--ease-out) both; animation-delay: var(--delay, 0s); }
+.hero-photo { animation: hero-drift 24s ease-in-out infinite alternate; }
+
+@keyframes hero-rise { from { transform: translateY(110%); } }
+@keyframes hero-dash { from { transform: scaleX(0); } }
+@keyframes hero-fade { from { opacity: 0; transform: translateY(20px); filter: blur(8px); } }
+@keyframes hero-drift { from { transform: scale(1.02); } to { transform: scale(1.1) translate3d(-1.5%, 1%, 0); } }
+
+/* Room for descenders inside the masks GSAP SplitText adds around each line. */
+.split-line-mask { padding-bottom: .14em; margin-bottom: -.14em; }
+
+.marquee-track { animation: ticker 34s linear infinite; }
+.marquee-track:is(:hover, :focus-within) { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* Rows that swipe sideways on narrow screens show cards, not a scrollbar. */
+.swipe-row { scrollbar-width: none; }
+.swipe-row::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .hero-line > span, .hero-dash, .hero-fade, .hero-photo { animation: none; }
+  .marquee-track { width: 100%; flex-wrap: wrap; row-gap: 2rem; justify-content: center; transform: none !important; }
 }
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 9999px;
-  padding: 0.75rem 1.75rem;
-  font-weight: var(--font-weight-semibold);
-  border: 1px solid var(--brand-blue-500);
-  color: var(--brand-blue-500);
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.btn-secondary:hover {
-  background: var(--brand-blue-500);
-  color: #fff;
-  transform: translateY(-1px);
-}
-
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 9999px;
-  padding: 0.75rem 1.75rem;
-  font-weight: var(--font-weight-semibold);
-  color: var(--brand-blue-500);
-  background: transparent;
-  transition: color 0.2s ease, background 0.2s ease;
-}
-
-.btn-ghost:hover {
-  color: var(--brand-red-500);
-  background: rgba(198, 40, 40, 0.08);
-}
-
-/* Typography helpers */
-.eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 0.4em;
-  font-size: 0.75rem;
-  font-weight: var(--font-weight-semibold);
-}
-
-.display-heading {
-  font-size: clamp(2.75rem, 5vw, 3.75rem);
-  font-weight: var(--font-weight-extrabold);
-  color: var(--brand-blue-900);
-}
-
-.section-heading {
-  font-size: clamp(2rem, 3.5vw, 2.75rem);
-  font-weight: var(--font-weight-bold);
-  color: var(--brand-blue-900);
-}
-
-.subheading {
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  color: var(--neutral-700);
-  line-height: 1.7;
-}
-
-/* Utility classes for consistent spacing */
-.stack-sm>*+* {
-  margin-top: 0.75rem;
-}
-
-.stack-md>*+* {
-  margin-top: 1.5rem;
-}
-
-.stack-lg>*+* {
-  margin-top: 2rem;
-}
-
-/* Section dividers */
-.section-divider {
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(15, 23, 42, 0), rgba(15, 23, 42, 0.12), rgba(15, 23, 42, 0));
-}
-
-/* Form styling */
-input[type="text"],
-input[type="email"],
-input[type="tel"],
-textarea,
-select {
-  border-radius: 0.75rem;
-  border: 1px solid var(--neutral-200);
-  background: #fff;
-  padding: 0.75rem 1rem;
-  font-size: 0.95rem;
-  color: var(--neutral-700);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-  outline: none;
-  border-color: var(--brand-blue-500);
-  box-shadow: 0 0 0 4px rgba(31, 63, 140, 0.12);
-}
-
-button {
-  cursor: pointer;
-}
-
 
 /* Aggressive centering for reCAPTCHA v2 challenge modal */
 iframe[title*="challenge"],

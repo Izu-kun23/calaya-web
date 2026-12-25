@@ -1,134 +1,43 @@
-'use client';
-import React from "react";
-import Link from "next/link";
-import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
-const calayaLogo = "/assets/images/calaya_logo_wc.png";
+import Image from 'next/image';
+import Link from 'next/link';
+import { socials } from '../../content/company';
 
-const Footer = () => {
+const links = [
+  ['Our work', '/projects'], ['Services', '/services/inspection'], ['Products & partners', '/products'],
+  ['About us', '/about'], ['Certifications', '/certifications'], ['Contact', '/contact'],
+];
+
+const link = 'inline-flex min-h-11 items-center text-[15px] text-white/70 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white';
+
+export default function Footer() {
   return (
-    <footer className="w-full bg-blue-900 mt-8 sm:mt-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {/* Left - Logo */}
-          <div className="flex flex-col items-start sm:items-center lg:items-start text-left sm:text-center lg:text-left">
-            <Link href="/" className="mb-4">
-              <img
-                src={calayaLogo}
-                alt="Calaya Engineering Logo"
-                className="h-12 sm:h-14 lg:h-16 w-auto mx-auto sm:mx-0"
-              />
-            </Link>
-              <p className="text-gray-300 text-xs sm:text-sm max-w-xs">
-                Leading oil and gas engineering solutions since 2005.
-              </p>
-              
-              {/* Social Media Links */}
-              <div className="flex space-x-2 sm:space-x-3 mt-4">
-                <a 
-                  href="https://www.facebook.com/Calayaengineeringservices" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 sm:w-10 sm:h-10 bg-red-500 rounded-full flex items-center justify-center hover:bg-red-600 transition-colors"
-                >
-                  <Facebook className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-                </a>
-                
-                <a 
-                  href="https://x.com/calayaeng2005" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 sm:w-10 sm:h-10 bg-red-500 rounded-full flex items-center justify-center hover:bg-red-600 transition-colors"
-                >
-                  <Twitter className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-                </a>
-                
-                <a 
-                  href="https://www.instagram.com/calaya_ltd/?hl=en" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 sm:w-10 sm:h-10 bg-red-500 rounded-full flex items-center justify-center hover:bg-red-600 transition-colors"
-                >
-                  <Instagram className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-                </a>
-                
-                <a 
-                  href="https://www.linkedin.com/company/calaya-engineering-services-limited/" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 sm:w-10 sm:h-10 bg-red-500 rounded-full flex items-center justify-center hover:bg-red-600 transition-colors"
-                >
-                  <Linkedin className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-                </a>
-              </div>
-            </div>
-
-          {/* Middle - Links */}
-          <div className="flex flex-col items-start sm:items-center lg:items-center">
-            <h3 className="text-white font-semibold mb-4 sm:mb-6 text-sm sm:text-base">Quick Links</h3>
-            <div className="grid grid-cols-2 gap-x-4 sm:gap-x-8 gap-y-2 sm:gap-y-3 text-xs sm:text-sm">
-              <Link href="/" className="text-gray-300 hover:text-white transition-colors">
-                Home
-              </Link>
-              <Link href="/about" className="text-gray-300 hover:text-white transition-colors">
-                About Us
-              </Link>
-             
-              <Link href="/projects" className="text-gray-300 hover:text-white transition-colors">
-                Projects
-              </Link>
-              <Link href="/products" className="text-gray-300 hover:text-white transition-colors">
-                Products
-              </Link>
-              <Link href="/contact" className="text-gray-300 hover:text-white transition-colors">
-                Contact
-              </Link>
-            </div>
+    <footer className="bg-ink px-5 pb-8 text-white md:px-10">
+      <div className="mx-auto max-w-[1360px] border-t border-white/15 pt-16 md:pt-20">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Image src="/assets/images/calaya_logo_wc.png" alt="Calaya Engineering" width={586} height={161} sizes="160px" className="h-11 w-auto" />
+            <p className="mt-6 max-w-sm text-base leading-relaxed text-white/80">Integrated engineering, inspection, construction and field services for the energy industry.</p>
+            <a href="mailto:info@calayaengineering.com" className={`${link} mt-3 underline decoration-white/40 underline-offset-4`}>info@calayaengineering.com</a>
           </div>
-
-          {/* Right - Contact Information */}
-          <div className="flex flex-col items-start text-left">
-            <h3 className="text-white font-semibold mb-3 sm:mb-4 text-sm sm:text-base">Contact Us</h3>
-            <div className="text-gray-300 text-xs sm:text-sm leading-relaxed space-y-2 max-w-xs">
-              <p className="font-medium">Port Harcourt</p>
-              <p>
-                Plot 194B, 23 Fiddil Avenue,<br />
-                Off Ordinance Road, Trans-Amadi,<br />
-                Port Harcourt, Rivers State, Nigeria.<br />
-                P.O Box 4738
-              </p>
-              <p>
-                <a href="mailto:info@calayaengineering.com" className="hover:text-white transition-colors">
-                  info@calayaengineering.com
-                </a>
-              </p>
-              <p>
-                <a href="mailto:calayaengineering@yahoo.co.uk" className="hover:text-white transition-colors">
-                  calayaengineering@yahoo.co.uk
-                </a>
-              </p>
-              <p>
-                Tel:{" "}
-                <a href="tel:+23484301123" className="hover:text-white transition-colors">
-                  (+234) 84301123
-                </a>
-                ,<br />
-                <a href="tel:+2349028219836" className="hover:text-white transition-colors">
-                  (+234) 9028219836
-                </a>
-              </p>
-            </div>
+          <nav className="lg:col-span-3" aria-label="Footer navigation">
+            <p className="text-lg font-medium">Pages</p>
+            <ul className="mt-3 grid grid-cols-2 gap-x-6">
+              {links.map(([label, href]) => <li key={href}><Link href={href} className={link}>{label}</Link></li>)}
+            </ul>
+          </nav>
+          <div className="lg:col-span-2">
+            <p className="text-lg font-medium">Social</p>
+            <ul className="mt-3 grid grid-cols-2 gap-x-6 lg:grid-cols-1">
+              {socials.map(([Icon, href, label]) => <li key={label}><a href={href} target="_blank" rel="noopener noreferrer" className={`${link} gap-2.5`}><Icon aria-hidden="true" className="size-4" />{label}</a></li>)}
+            </ul>
+          </div>
+          <div className="lg:col-span-2">
+            <p className="text-lg font-medium">Nigeria office</p>
+            <address className="mt-5 text-[15px] not-italic leading-relaxed text-white/70">Plot 194B, 23 Fiddil Avenue, Off Ordinance Road, Trans-Amadi, Port Harcourt, Rivers State.</address>
           </div>
         </div>
-
-        {/* Bottom - Copyright */}
-        <div className="border-t border-blue-800 mt-6 sm:mt-8 pt-4 sm:pt-6 text-center">
-          <p className="text-xs sm:text-sm text-gray-300">
-            © {new Date().getFullYear()} Calaya Engineering. All rights reserved.
-          </p>
-        </div>
+        <p className="mt-16 text-sm text-white/60">© {new Date().getFullYear()} Calaya Engineering Services Limited.</p>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

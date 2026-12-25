@@ -1,6 +1,6 @@
 'use client';
 import React, { useState, useEffect } from 'react';
-import { CircleArrowUp } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 
 const TopArrow = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -35,10 +35,10 @@ const TopArrow = () => {
       {isVisible && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 bg-red-500 hover:bg-red-600 text-white p-3 rounded-full  hover: transition-all duration-300 ease-in-out transform hover:scale-110"
+          className="fixed bottom-5 right-5 md:bottom-8 md:right-8 z-50 grid size-12 place-items-center rounded-full bg-brand text-white transition-colors duration-300 hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           aria-label="Back to top"
         >
-          <CircleArrowUp className="w-6 h-6" />
+          <ArrowUp className="size-5" />
         </button>
       )}
     </>
