@@ -49,7 +49,7 @@ export default function ProjectRecord({ clients }) {
           return (
             <section key={group.name} className="grid gap-6 border-t border-ink/15 py-10 lg:grid-cols-12 lg:gap-12">
               <div className="flex items-center gap-5 self-start lg:sticky lg:top-28 lg:col-span-5">
-                {group.logo && <span className="relative block h-14 w-20 shrink-0"><Image src={group.logo} alt="" fill sizes="80px" className="object-contain object-left" /></span>}
+                {group.logo && <span className="relative block h-16 w-24 shrink-0 rounded-lg bg-white"><Image src={group.logo} alt="" fill sizes="96px" className="object-contain p-2" /></span>}
                 <div>
                   <h3 className="text-2xl leading-tight lg:text-[28px]">{group.name}</h3>
                   <p className="mt-1 text-[15px] text-ink/70">{group.projects.length === 1 ? '1 project' : `${group.projects.length} projects`}</p>

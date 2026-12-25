@@ -19,15 +19,15 @@ export async function generateMetadata({ params }) {
   return { title: `${title} | Calaya Engineering`, description: intro };
 }
 
-function Discipline({ item, first }) {
+function Discipline({ item, tone }) {
   // Some features only repeat a service card's title; listing them again adds nothing.
   const titles = item.services.map(({ title }) => title.toLowerCase());
   const features = item.features.filter((feature) => !titles.includes(feature.toLowerCase()));
 
   return (
-    <section id={item.id} className={`scroll-mt-8 ${section}`}>
+    <section id={item.id} className={`${section} ${tone}`}>
       <div className={container}>
-        <div className={`grid gap-x-12 gap-y-6 lg:grid-cols-12 ${first ? '' : 'border-t border-ink/15 pt-16 md:pt-20'}`}>
+        <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12">
           <h2 data-lines className={`lg:col-span-6 ${sectionTitle}`}>{item.title}</h2>
           <div data-reveal className="lg:col-span-6 lg:pt-2">
             <p className="text-xl leading-snug lg:text-2xl">{item.description}</p>
@@ -88,11 +88,11 @@ export default async function ServicePage({ params }) {
       <PageHero label="Services" title={title} intro={intro} image={hero} />
 
       {sections.length > 1 && (
-        <nav aria-label="On this page" className={section}>
+        <nav aria-label="On this page" className={`${section} tone-white`}>
           <ul className={`${container} grid gap-2 sm:grid-cols-2 md:gap-4 ${sections.length === 4 ? 'lg:grid-cols-4' : sections.length === 3 ? 'lg:grid-cols-3' : ''}`}>
             {sections.map((item) => (
               <li key={item.id}>
-                <a href={`#${item.id}`} className="group flex h-full items-center justify-between gap-6 rounded-lg bg-paper p-5 md:min-h-28 md:flex-col md:items-start md:gap-8 md:p-6 text-xl font-medium leading-tight tracking-[-.01em] transition-colors duration-500 hover:bg-steel-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink lg:min-h-44">
+                <a href={`#${item.id}`} className="group flex h-full items-center justify-between gap-6 rounded-lg bg-card p-5 md:min-h-28 md:flex-col md:items-start md:gap-8 md:p-6 text-xl font-medium leading-tight tracking-[-.01em] transition-colors duration-500 hover:bg-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink lg:min-h-44">
                   {item.title}
                   <ArrowDown aria-hidden="true" className="size-5 shrink-0 transition-transform duration-500 group-hover:translate-y-1" />
                 </a>
@@ -102,10 +102,10 @@ export default async function ServicePage({ params }) {
         </nav>
       )}
 
-      {sections.map((item, index) => <Discipline key={item.id} item={item} first={index === 0} />)}
+      {sections.map((item, index) => <Discipline key={item.id} item={item} tone={index % 2 || sections.length === 1 ? 'tone-mist' : 'tone-white'} />)}
 
       {technologies.length > 0 && (
-        <section className={section}>
+        <section className={`${section} tone-sky`}>
           <div className={container}>
             <SectionHead label="Technologies" title="Technologies we use" text="Partners and equipment behind this service." action={<ArrowLink href="/products">All products and partners</ArrowLink>} />
             <ul className={`mt-12 gap-4 md:mt-14 md:grid-cols-2 ${swipe} ${technologies.length % 4 === 0 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>

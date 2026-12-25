@@ -1,7 +1,7 @@
 import ContactBand from '../../src/components/page/ContactBand';
 import Gallery from '../../src/components/page/Gallery';
 import PageHero from '../../src/components/page/PageHero';
-import { container, section } from '../../src/components/page/styles';
+import { container, section, toneAt } from '../../src/components/page/styles';
 import ArrowLink from '../../src/components/ui/ArrowLink';
 
 export const metadata = {
@@ -38,15 +38,15 @@ export default function CertificationsPage() {
   return (
     <div className="bg-white text-ink">
       <PageHero label="Certifications" title="Recognized standards behind every scope." intro="A portfolio of international certifications and memberships that covers quality, safety and technical excellence." />
-      {groups.map((group) => (
-        <section key={group.title} className={section}>
+      {groups.map((group, index) => (
+        <section key={group.title} className={`${section} ${toneAt(index)}`}>
           <div className={container}>
-            <h2 className="border-t border-ink/15 pt-8 text-[28px] leading-tight lg:text-[34px]">{group.title}</h2>
+            <h2 className="text-[28px] leading-tight lg:text-[34px]">{group.title}</h2>
             <div className="mt-10"><Gallery items={group.items} /></div>
           </div>
         </section>
       ))}
-      <section className={section}>
+      <section className={`${section} tone-white`}>
         <div className={`${container} grid gap-6 md:grid-cols-2`}>
           {[['Quality policy', '/policies/quality', 'How we keep our services consistent and improving.'], ['Health and safety policy', '/policies/ohs', 'How we keep a safe and healthy working environment.']].map(([title, href, text]) => (
             <div key={href} data-reveal className="flex flex-col items-start justify-between gap-12 rounded-lg bg-steel-tint p-6 md:p-10">

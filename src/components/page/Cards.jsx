@@ -33,7 +33,7 @@ export default function Cards({ items }) {
       {items.map((item, index) => {
         const media = item.image || item.images;
         return (
-          <li key={item.title} data-reveal className={`flex flex-col rounded-lg bg-paper ${cardSpan(index, items.length)} ${media ? '' : `justify-between gap-6 p-6 md:gap-12 lg:p-8 ${item.plain ? '' : 'md:min-h-[260px]'}`}`}>
+          <li key={item.title} data-reveal className={`flex flex-col rounded-lg bg-card ${cardSpan(index, items.length)} ${media ? '' : `justify-between gap-6 p-6 md:gap-12 lg:p-8 ${item.plain ? '' : 'md:min-h-[260px]'}`}`}>
             {media ? <CardMedia item={item} /> : item.plain ? null : item.thumb
               ? <Image src={item.thumb} alt="" width={96} height={112} className="h-24 w-20 rounded-lg object-cover" />
               : <IconTile icon={iconFor(item.title)} tint={index % 2 ? 'bg-brand-tint' : 'bg-steel-tint'} />}

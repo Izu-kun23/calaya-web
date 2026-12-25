@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import Blocks from '../../../src/components/page/Blocks';
+import Blocks, { blockTones } from '../../../src/components/page/Blocks';
 import ContactBand from '../../../src/components/page/ContactBand';
 import PartnerCard from '../../../src/components/page/PartnerCard';
 import Picture from '../../../src/components/page/Picture';
@@ -31,10 +31,11 @@ export default async function PartnerPage({ params }) {
   const sameService = others.filter((other) => other.type !== type && other.services.some((item) => services.includes(item)));
   const related = [...sameType, ...sameService].slice(0, 3);
   const relatedTitle = sameType.length < 3 ? 'Related technologies' : `More in ${type.replace(/^[A-Z]/, (letter) => letter.toLowerCase())}`;
+  const tones = blockTones(blocks, 2);
 
   return (
     <div className="bg-white text-ink">
-      <section className="pb-24 pt-28 md:pb-32 md:pt-36">
+      <section className="tone-sky pb-20 pt-28 md:pb-28 md:pt-36">
         <div className={`${container} grid items-center gap-10 lg:grid-cols-12 lg:gap-12`}>
           <div className="lg:col-span-6">
             <div className="hero-fade"><SectionLabel>{type}</SectionLabel></div>
@@ -46,7 +47,7 @@ export default async function PartnerPage({ params }) {
               <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-6">
                 <PillButton href="/contact" tone="brand">Ask about this</PillButton>
                 {logo && (
-                  <span className={`inline-flex h-16 items-center rounded-lg px-5 ${logo.dark ? 'bg-black' : 'border border-ink/10 bg-white'}`}>
+                  <span className="inline-flex h-16 items-center rounded-lg border border-ink/10 bg-white px-5" style={{ background: logo.background }}>
                     <Image src={logo.src} width={logo.width} height={logo.height} alt={`${name} logo`} sizes="180px" className="max-h-10 w-auto max-w-[150px] object-contain" />
                   </span>
                 )}
@@ -61,7 +62,7 @@ export default async function PartnerPage({ params }) {
 
       <Blocks blocks={blocks} />
 
-      <section className={section}>
+      <section className={`${section} ${tones[blocks.length]}`}>
         <div className={`${container} grid gap-10 lg:grid-cols-12 lg:gap-12`}>
           <h2 data-lines className={`lg:col-span-5 ${statement}`}>Where it fits in our services</h2>
           <ul className="border-b border-ink/15 lg:col-span-7">
@@ -74,7 +75,7 @@ export default async function PartnerPage({ params }) {
                       <span className="block text-[26px] font-medium leading-tight tracking-[-.02em] lg:text-[34px]">{service.title}</span>
                       <span className="mt-2 block max-w-[520px] text-base leading-normal text-ink/70">{service.intro}</span>
                     </span>
-                    <span aria-hidden="true" className="grid size-12 place-items-center rounded-full bg-paper transition-colors duration-300 group-hover:bg-brand group-hover:text-white"><ArrowUpRight className="size-5" /></span>
+                    <span aria-hidden="true" className="grid size-12 place-items-center rounded-full bg-card transition-colors duration-300 group-hover:bg-brand group-hover:text-white"><ArrowUpRight className="size-5" /></span>
                   </Link>
                 </li>
               );
@@ -84,7 +85,7 @@ export default async function PartnerPage({ params }) {
       </section>
 
       {related.length > 0 && (
-        <section className={section}>
+        <section className={`${section} ${tones[blocks.length + 1]}`}>
           <div className={container}>
             <SectionHead title={relatedTitle} action={<ArrowLink href="/products">All products and partners</ArrowLink>} />
             <ul className={`mt-12 gap-4 md:mt-14 md:grid-cols-2 lg:grid-cols-3 ${swipe}`}>

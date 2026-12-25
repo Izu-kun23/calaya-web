@@ -25,11 +25,11 @@ export default function ProjectsPage() {
     <div className="bg-white text-ink">
       <PageHero label="Our work" title="Proof lives in the work." intro="Inspection, maintenance, construction and supply projects for operators and contractors across the oil and gas industry." />
 
-      <section className={section}>
+      <section className={`${section} tone-white`}>
         <ul className={`${container} grid gap-x-4 gap-y-12 md:grid-cols-2 lg:grid-cols-12`}>
           {highlights.map((item) => (
             <li key={item.title} data-reveal className={item.className}>
-              <span className="relative block aspect-[4/3] overflow-hidden rounded-lg bg-paper lg:aspect-auto lg:h-[480px]">
+              <span className="relative block aspect-[4/3] overflow-hidden rounded-lg bg-card lg:aspect-auto lg:h-[480px]">
                 <Image src={item.src} alt="" fill sizes="(min-width: 1024px) 58vw, (min-width: 768px) 50vw, 100vw" className="object-cover" />
               </span>
               <h2 className="mt-5 text-2xl leading-tight lg:text-[28px]">{item.title}</h2>
@@ -39,7 +39,7 @@ export default function ProjectsPage() {
         </ul>
       </section>
 
-      <section aria-label="Project totals" className="mb-24 bg-steel py-16 text-white md:mb-36 md:py-24">
+      <section aria-label="Project totals" className="bg-steel py-16 text-white md:py-24">
         <dl className={`${container} grid grid-cols-2 gap-6`}>
           {[[total, 'Projects on record'], [clients.length, 'Clients']].map(([value, label]) => (
             <div key={label} className="flex flex-col-reverse justify-end border-t border-white/30 pt-6">
@@ -50,7 +50,7 @@ export default function ProjectsPage() {
         </dl>
       </section>
 
-      <section className={section}>
+      <section className={`${section} tone-mist`}>
         <div className={container}>
           <SectionHead title="Projects by client" text="Search the record, or choose a client to see the work we have done for them." />
           <ProjectRecord clients={clients} />
